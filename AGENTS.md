@@ -1,6 +1,8 @@
-# AGENTS.md — @swal/ui
+# AGENTS.md — `@swal/ui`
 
-Guidelines and architectural rules for autonomous agents and contributors working on `@swal/ui`.
+Antes de trabajar, lee `../../AGENTS.md` (fuente única de verdad para Xavier PRE/POST, protocolo de delegación con contrato de 4 líneas, corte a 25 min, evidencia cruda y revisión adversarial).
+
+Guidelines and architectural rules for autonomous agents and contributors working on `@swal/ui` (Ring 0 core — keep stable; modify only when required by the Commercial Quartet — #1 `worldexams` / `saberparatodos.space` Campus, `hosteler-ia`, `shelf`, `gara-g` — or design-system fixes).
 
 ---
 
@@ -13,7 +15,7 @@ Guidelines and architectural rules for autonomous agents and contributors workin
 - **Mesh Data Plane:** `edge-mesh` P2P CRDT WebRTC synchronization under `swal/{appId}/{instanceId}`.
 - **Token Economics:** $SWAL ownership and staking yields govern ecosystem participation.
 - **Backoffice:** `maloca/apps/swal-backoffice` consumes `@swal/ui`.
-- **Protocol:** GitCore 3.8+ feature verification and tracking under `.gitcore/`.
+- **Protocol:** GitCore v4.0.0 Lean (`gitcore tasks ready`, `.gitcore/`).
 
 ---
 
