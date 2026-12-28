@@ -17,6 +17,7 @@
 - 🚀 **Zero Runtime Dependencies**: Lightweight UI primitives styled with scoped CSS.
 - 🏝️ **Astro Islands Compatible**: Full SSR safety and hydration compatibility with Astro (`client:load`, `client:visible`).
 - ♿ **Strict Accessibility**: All semantic color pairings pass WCAG 2.2 AA contrast checks. Includes keyboard focus rings, ARIA labels, and focus-trapped dialogs.
+- 🌍 **RTL & Top 20 Locale Ready**: Dedicated logical-property stylesheet (`@swal/ui/rtl.css`) and `<LocaleSwitcher />` component supporting LTR/RTL (`ar`, `ur`) and `swal:localechange` events.
 - 🛠️ **TypeScript & Tailwind Support**: Pre-configured token definitions and Tailwind integration maps.
 - 📱 **Cross-Platform Parity**: Official Flutter companion package (`swal_ui`) generated directly from CSS tokens.
 
@@ -55,6 +56,7 @@ In your global CSS file or root HTML template (e.g. `layout.astro` or `+layout.s
 ```css
 @import '@swal/ui/themes.css'; /* CSS variables: --swal-*, Bone theme, utilities */
 @import '@swal/ui/ui.css';     /* Scoped component rules (.swal-btn, .swal-card) */
+@import '@swal/ui/rtl.css';    /* Optional/recommended: RTL logical properties, .swal-rtl-flip, .swal-ltr-isolate */
 ```
 
 > **Note:** Both imports are required. `themes.css` supplies tokens and custom properties, while `ui.css` provides the component rule definitions.
@@ -118,6 +120,7 @@ import { Button, StatusBadge, Card } from '@swal/ui';
 | `InstallPrompt` | `InstallPrompt.svelte` | PWA install call-to-action capturing `beforeinstallprompt`, SSR-safe. |
 | `Landing` | `Landing.svelte` | Full-width marketing hero and product showcase landing template. |
 | `LoadingState` | `LoadingState.svelte` | Skeleton placeholder and spinning loader indicator for asynchronous content. |
+| `LocaleSwitcher` | `LocaleSwitcher.svelte` | Top 20 language selector with instant native/BCP-47 search, RTL badge (`ar`/`ur`), automatic `<html lang dir>` update, and `swal:localechange` event. |
 | `LogViewer` | `LogViewer.svelte` | Virtualized real-time log viewer console with level filtering and search. |
 | `MobileNav` | `MobileNav.svelte` | Touch-optimized bottom navigation bar and slide-out drawer for mobile devices. |
 | `Modal` | `Modal.svelte` | Dialog modal with backdrop blur, focus trapping, and background scroll locking. |

@@ -64,6 +64,10 @@
       "types": "./src/lib/prefs/index.d.ts",
       "default": "./src/lib/prefs/index.js"
     },
+    "./rtl.css": {
+      "types": "./src/tokens/css.d.ts",
+      "default": "./src/styles/rtl.css"
+    },
     "./storage": {
       "types": "./src/lib/storage.d.ts",
       "default": "./src/lib/storage.js"

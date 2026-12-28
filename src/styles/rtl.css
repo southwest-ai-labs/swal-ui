@@ -1,0 +1,61 @@
+/* ============================================================
+   SWAL Design System — RTL & CSS Logical Properties Layer
+   Soporte nativo para idiomas RTL (ar, ur) sin romper LTR.
+   ============================================================ */
+
+/* Alineación lógica base para tablas y controles */
+:where(html[dir='rtl']) {
+  direction: rtl;
+}
+
+:where(html[dir='rtl']) :where(th, td, caption) {
+  text-align: start;
+}
+
+:where(html[dir='rtl']) :where(input, textarea, select) {
+  text-align: start;
+}
+
+/* Reflejar únicamente íconos direccionales (flechas, chevrons) */
+:where([dir='rtl']) .swal-rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Preservar dirección LTR en códigos, URLs, correos y montos */
+.swal-ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Utilidades de espaciado y bordes con propiedades lógicas */
+.swal-text-start {
+  text-align: start;
+}
+
+.swal-text-end {
+  text-align: end;
+}
+
+.swal-border-is {
+  border-inline-start: 1px solid var(--swal-border, currentColor);
+}
+
+.swal-border-ie {
+  border-inline-end: 1px solid var(--swal-border, currentColor);
+}
+
+.swal-ps-2 {
+  padding-inline-start: 0.5rem;
+}
+
+.swal-pe-2 {
+  padding-inline-end: 0.5rem;
+}
+
+.swal-ms-auto {
+  margin-inline-start: auto;
+}
+
+.swal-me-auto {
+  margin-inline-end: auto;
+}

@@ -28,6 +28,7 @@ export { default as QRCode } from './QRCode.svelte';
 export { default as PrefsEditor } from './PrefsEditor.svelte';
 export { default as OnboardingWizard } from './OnboardingWizard.svelte';
 export { default as ThemeModeSwitch } from './ThemeModeSwitch.svelte';
+export { default as LocaleSwitcher } from './LocaleSwitcher.svelte';
 
 // Generic app shell (extracted from the Fize redesign)
 export { default as Icon } from './Icon.svelte';
