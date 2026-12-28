@@ -1,6 +1,6 @@
 {
   "name": "@swal/ui",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": false,
   "description": "SWAL Design System — Edge-Hive theme, Svelte 5 components (zero-dependency, scoped CSS)",
   "type": "module",
