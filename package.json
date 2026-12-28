@@ -40,9 +40,21 @@
       "types": "./src/tokens/css.d.ts",
       "default": "./src/tokens/colors.css"
     },
+    "./command-palette": {
+      "types": "./src/lib/command-palette.d.ts",
+      "default": "./src/lib/command-palette.js"
+    },
+    "./components.css": {
+      "types": "./src/tokens/css.d.ts",
+      "default": "./src/styles/components.css"
+    },
     "./components/*.svelte": {
       "types": "./src/components/component.d.ts",
       "svelte": "./src/components/*.svelte"
+    },
+    "./contrast": {
+      "types": "./src/lib/contrast.d.ts",
+      "default": "./src/lib/contrast.js"
     },
     "./fonts.css": {
       "types": "./src/tokens/css.d.ts",
@@ -51,6 +63,10 @@
     "./icons": {
       "types": "./src/lib/icons.d.ts",
       "default": "./src/lib/icons.js"
+    },
+    "./keybindings": {
+      "types": "./src/lib/keybindings.d.ts",
+      "default": "./src/lib/keybindings.js"
     },
     "./montaje.css": {
       "types": "./src/tokens/css.d.ts",

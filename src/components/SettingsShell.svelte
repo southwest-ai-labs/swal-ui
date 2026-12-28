@@ -2,18 +2,36 @@
   /**
    * SettingsShell — Menú de ajustes de dos columnas inspirado en T3 Code.
    * Incluye barra lateral con buscador (atajo "/"), categorías agrupadas,
-   * breadcrumb superior, botón de restauración y tarjetas de filas con toggles/selects/acciones.
-   * 100% basado en propiedades lógicas CSS (RTL-ready) y áreas táctiles >= 44px.
+   * breadcrumb superior, etiqueta de alcance opcional (Dispositivo / Estudio / Proyecto),
+   * presets de silenciado de notificaciones (1 h, 8 h, 24 h),
+   * botón de restauración y tarjetas de filas con toggles/selects/acciones.
+   * 100% basado en propiedades lógicas CSS (RTL-ready), áreas táctiles >= 44px
+   * y respeto a prefers-reduced-motion.
    */
   import { onMount } from 'svelte';
+
+  const SCOPE_LABELS = {
+    device: 'Dispositivo',
+    studio: 'Estudio',
+    project: 'Proyecto',
+  };
+
+  const DEFAULT_SNOOZE_PRESETS = [
+    { label: '1 h', hours: 1 },
+    { label: '8 h', hours: 8 },
+    { label: '24 h', hours: 24 },
+  ];
 
   let {
     title = 'Ajustes',
     sections = [],
     activeId = $bindable(''),
+    scope = undefined,
+    scopeLabel = undefined,
     searchPlaceholder = 'Buscar',
     resetLabel = 'Restaurar los valores predeterminados del dispositivo',
     onreset = undefined,
+    onitemreset = undefined,
     onclose = undefined,
     onchange = undefined,
     onaction = undefined,
@@ -23,6 +41,10 @@
   let searchEl = $state(null);
 
   const normalizedQuery = $derived(query.trim().toLowerCase());
+
+  const resolvedHeaderScope = $derived(
+    scopeLabel ?? (scope ? (SCOPE_LABELS[scope] ?? scope) : ''),
+  );
 
   const filteredSections = $derived.by(() => {
     if (!normalizedQuery) return sections;
@@ -79,6 +101,12 @@
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  function resolveItemScope(item) {
+    if (item.scopeLabel) return item.scopeLabel;
+    if (item.scope) return SCOPE_LABELS[item.scope] ?? item.scope;
+    return '';
+  }
+
   function toggleItem(item) {
     const next = !Boolean(item.value);
     onchange?.(item.id, next);
@@ -86,6 +114,36 @@
 
   function selectItem(item, event) {
     onchange?.(item.id, event.currentTarget.value);
+  }
+
+  function applySnooze(item, hours) {
+    if (hours === null) {
+      onchange?.(item.id, null);
+      return;
+    }
+    const until = new Date(Date.now() + hours * 3600_000).toISOString();
+    onchange?.(item.id, until);
+  }
+
+  function isSnoozeActive(value) {
+    if (!value || typeof value !== 'string') return false;
+    const ms = Date.parse(value);
+    return Number.isFinite(ms) && ms > Date.now();
+  }
+
+  function formatSnoozeUntil(value) {
+    const ms = Date.parse(value);
+    if (!Number.isFinite(ms)) return '';
+    try {
+      return new Intl.DateTimeFormat('es', {
+        hour: '2-digit',
+        minute: '2-digit',
+        day: '2-digit',
+        month: 'short',
+      }).format(new Date(ms));
+    } catch {
+      return value;
+    }
   }
 </script>
 
@@ -125,11 +183,18 @@
 
   <section class="swal-settings-main">
     <header class="swal-settings-head">
-      <p class="swal-settings-crumb">
-        <span class="muted">{title}</span>
-        <span class="muted" aria-hidden="true">/</span>
-        <strong>{currentSection?.label ?? ''}</strong>
-      </p>
+      <div class="swal-settings-crumb-wrap">
+        <p class="swal-settings-crumb">
+          <span class="muted">{title}</span>
+          <span class="muted" aria-hidden="true">/</span>
+          <strong>{currentSection?.label ?? ''}</strong>
+        </p>
+        {#if resolvedHeaderScope}
+          <span class="swal-settings-scope" data-testid="swal-settings-scope">
+            {resolvedHeaderScope}
+          </span>
+        {/if}
+      </div>
       <div class="swal-settings-head-actions">
         {#if onreset}
           <button type="button" class="swal-settings-ghost" onclick={onreset}>
@@ -153,9 +218,20 @@
             <h3>{group.title}</h3>
             <div class="swal-settings-card">
               {#each group.items ?? [] as item (item.id)}
+                {@const itemScope = resolveItemScope(item)}
                 <div class="swal-settings-row" data-setting-id={item.id}>
                   <div class="swal-settings-copy">
-                    <span class="swal-settings-label">{item.label}</span>
+                    <div class="swal-settings-label-row">
+                      <span class="swal-settings-label">{item.label}</span>
+                      {#if itemScope}
+                        <span class="swal-settings-scope-pill" data-scope={item.scope ?? 'custom'}>
+                          {itemScope}
+                        </span>
+                      {/if}
+                      {#if item.inherited}
+                        <span class="swal-settings-inherited">Heredado</span>
+                      {/if}
+                    </div>
                     {#if item.description}
                       <span class="swal-settings-desc">{item.description}</span>
                     {/if}
@@ -167,11 +243,12 @@
                         role="switch"
                         aria-checked={Boolean(item.value)}
                         aria-label={item.label}
-                        class="swal-switch"
-                        class:on={Boolean(item.value)}
+                        class="swal-switch-hit"
                         onclick={() => toggleItem(item)}
                       >
-                        <span class="swal-switch-thumb"></span>
+                        <span class="swal-switch" class:on={Boolean(item.value)}>
+                          <span class="swal-switch-thumb"></span>
+                        </span>
                       </button>
                     {:else if item.kind === 'select'}
                       <select
@@ -183,6 +260,28 @@
                           <option value={opt.value}>{opt.label}</option>
                         {/each}
                       </select>
+                    {:else if item.kind === 'snooze'}
+                      <div class="swal-snooze-group" role="group" aria-label={item.label}>
+                        {#each item.presets ?? DEFAULT_SNOOZE_PRESETS as preset (preset.hours)}
+                          <button
+                            type="button"
+                            class="swal-snooze-btn"
+                            onclick={() => applySnooze(item, preset.hours)}
+                          >
+                            {preset.label}
+                          </button>
+                        {/each}
+                        {#if isSnoozeActive(item.value)}
+                          <button
+                            type="button"
+                            class="swal-snooze-btn active"
+                            title="Silenciado hasta {formatSnoozeUntil(item.value)}"
+                            onclick={() => applySnooze(item, null)}
+                          >
+                            Reactivar ({formatSnoozeUntil(item.value)})
+                          </button>
+                        {/if}
+                      </div>
                     {:else if item.kind === 'link'}
                       <a class="swal-settings-btn" href={item.href}>{item.actionLabel ?? 'Abrir'}</a>
                     {:else if item.kind === 'action'}
@@ -191,6 +290,16 @@
                       </button>
                     {:else if item.badge}
                       <span class="swal-settings-badge">{item.badge}</span>
+                    {/if}
+                    {#if item.canReset && onitemreset}
+                      <button
+                        type="button"
+                        class="swal-settings-item-reset"
+                        aria-label="Restaurar {item.label}"
+                        onclick={() => onitemreset?.(item.id)}
+                      >
+                        Restaurar
+                      </button>
                     {/if}
                   </div>
                 </div>
@@ -248,7 +357,8 @@
     position: absolute;
     inset-inline-end: 0.55rem;
     font-size: 0.75rem;
-    padding: 0.1rem 0.35rem;
+    padding-block: 0.1rem;
+    padding-inline: 0.35rem;
     border-radius: 5px;
     border: 1px solid var(--swal-border, rgba(128, 128, 128, 0.3));
     opacity: 0.7;
@@ -262,12 +372,15 @@
   }
 
   .swal-settings-cat {
-    margin: 0.75rem 0 0.2rem;
+    margin-block-start: 0.75rem;
+    margin-block-end: 0.2rem;
+    margin-inline: 0;
     padding-inline: 0.65rem;
     font-size: 0.74rem;
     font-weight: 600;
     letter-spacing: 0.02em;
     color: var(--swal-text-muted, rgba(128, 128, 128, 0.8));
+    text-align: start;
   }
 
   .swal-settings-tab {
@@ -276,7 +389,8 @@
     gap: 0.55rem;
     width: 100%;
     min-height: 44px;
-    padding: 0.4rem 0.65rem;
+    padding-block: 0.4rem;
+    padding-inline: 0.65rem;
     border: 0;
     border-radius: 8px;
     background: transparent;
@@ -314,8 +428,16 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.85rem 1.25rem;
-    border-bottom: 1px solid var(--swal-border, rgba(128, 128, 128, 0.2));
+    padding-block: 0.85rem;
+    padding-inline: 1.25rem;
+    border-block-end: 1px solid var(--swal-border, rgba(128, 128, 128, 0.2));
+  }
+
+  .swal-settings-crumb-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
   }
 
   .swal-settings-crumb {
@@ -324,6 +446,25 @@
     gap: 0.45rem;
     margin: 0;
     font-size: 0.9rem;
+  }
+
+  .swal-settings-scope,
+  .swal-settings-scope-pill,
+  .swal-settings-inherited {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.12rem;
+    padding-inline: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--swal-border, rgba(128, 128, 128, 0.3));
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--swal-text-muted, inherit);
+  }
+
+  .swal-settings-scope {
+    background: var(--swal-surface-elevated, rgba(128, 128, 128, 0.12));
+    color: var(--swal-text, inherit);
   }
 
   .swal-settings-head-actions {
@@ -335,7 +476,8 @@
   .swal-settings-ghost,
   .swal-settings-close {
     min-height: 44px;
-    padding: 0.4rem 0.75rem;
+    padding-block: 0.4rem;
+    padding-inline: 0.75rem;
     border: 0;
     border-radius: 8px;
     background: transparent;
@@ -355,16 +497,20 @@
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    padding: 1.4rem 1.6rem;
+    padding-block: 1.4rem;
+    padding-inline: 1.6rem;
     max-width: 780px;
     width: 100%;
     box-sizing: border-box;
   }
 
   .swal-settings-group h3 {
-    margin: 0 0 0.65rem;
+    margin-block-start: 0;
+    margin-block-end: 0.65rem;
+    margin-inline: 0;
     font-size: 0.95rem;
     font-weight: 650;
+    text-align: start;
   }
 
   .swal-settings-card {
@@ -379,12 +525,13 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.95rem 1.1rem;
-    border-bottom: 1px solid var(--swal-border, rgba(128, 128, 128, 0.16));
+    padding-block: 0.95rem;
+    padding-inline: 1.1rem;
+    border-block-end: 1px solid var(--swal-border, rgba(128, 128, 128, 0.16));
   }
 
   .swal-settings-row:last-child {
-    border-bottom: 0;
+    border-block-end: 0;
   }
 
   .swal-settings-copy {
@@ -392,6 +539,14 @@
     flex-direction: column;
     gap: 0.2rem;
     min-width: 0;
+    text-align: start;
+  }
+
+  .swal-settings-label-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
   }
 
   .swal-settings-label {
@@ -406,13 +561,19 @@
   }
 
   .swal-settings-ctrl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.45rem;
     flex-shrink: 0;
   }
 
   .swal-settings-ctrl select {
     min-height: 44px;
     min-width: 150px;
-    padding: 0.35rem 0.7rem;
+    padding-block: 0.35rem;
+    padding-inline: 0.7rem;
     border-radius: 8px;
     border: 1px solid var(--swal-border, rgba(128, 128, 128, 0.3));
     background: var(--swal-bg, transparent);
@@ -421,12 +582,15 @@
     font-size: 0.86rem;
   }
 
-  .swal-settings-btn {
+  .swal-settings-btn,
+  .swal-snooze-btn,
+  .swal-settings-item-reset {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    padding: 0.4rem 0.9rem;
+    padding-block: 0.4rem;
+    padding-inline: 0.85rem;
     border-radius: 8px;
     border: 1px solid var(--swal-border-strong, rgba(128, 128, 128, 0.35));
     background: transparent;
@@ -438,18 +602,45 @@
     cursor: pointer;
   }
 
-  .swal-settings-btn:hover {
+  .swal-settings-btn:hover,
+  .swal-snooze-btn:hover,
+  .swal-settings-item-reset:hover {
     background: var(--swal-hover, rgba(128, 128, 128, 0.12));
+  }
+
+  .swal-snooze-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .swal-snooze-btn.active {
+    border-color: var(--swal-accent, #2563eb);
+    background: var(--swal-hover, rgba(128, 128, 128, 0.16));
   }
 
   .swal-settings-badge {
     display: inline-flex;
     align-items: center;
-    padding: 0.2rem 0.6rem;
+    padding-block: 0.2rem;
+    padding-inline: 0.6rem;
     border-radius: 999px;
     border: 1px solid var(--swal-border, rgba(128, 128, 128, 0.3));
     font-size: 0.78rem;
     font-weight: 600;
+  }
+
+  .swal-switch-hit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
   }
 
   .swal-switch {
@@ -459,10 +650,8 @@
     width: 46px;
     height: 26px;
     padding: 2px;
-    border: 0;
     border-radius: 999px;
     background: rgba(128, 128, 128, 0.35);
-    cursor: pointer;
     transition: background 0.15s ease;
   }
 
@@ -491,13 +680,20 @@
     margin: 0;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .swal-switch,
+    .swal-switch-thumb {
+      transition: none;
+    }
+  }
+
   @media (max-width: 760px) {
     .swal-settings {
       grid-template-columns: minmax(0, 1fr);
     }
     .swal-settings-side {
       border-inline-end: 0;
-      border-bottom: 1px solid var(--swal-border, rgba(128, 128, 128, 0.2));
+      border-block-end: 1px solid var(--swal-border, rgba(128, 128, 128, 0.2));
     }
     .swal-settings-row {
       flex-direction: column;

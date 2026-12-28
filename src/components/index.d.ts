@@ -38,3 +38,7 @@ export declare const BackupPanel: Component;
 export declare const OfflineBanner: Component;
 export declare const InstallPrompt: Component;
 export declare const MagicLinkAuth: Component;
+
+export * from '../lib/command-palette.js';
+export * from '../lib/keybindings.js';
+export * from '../lib/contrast.js';

@@ -50,3 +50,35 @@ export { default as MagicLinkAuth } from './MagicLinkAuth.svelte';
 export { default as ConsentBanner } from './ConsentBanner.svelte';
 export { requestPersistence, getStorageStatus, isQuotaError, formatBytes } from '../lib/storage.js';
 export { createBackup, downloadBackup, readBackupFile, restoreBackup, validateBackup } from '../lib/backup.js';
+
+// Paleta de comandos extensible, atajos configurables y contraste WCAG 2.2
+export {
+  registerCommandSource,
+  unregisterCommandSource,
+  openCommandPalette,
+  closeCommandPalette,
+  toggleCommandPalette,
+  isCommandPaletteOpen,
+  subscribeCommandPalette,
+  filterCommands,
+  resolveCommandItems,
+  getCommandItems,
+  bindCommandPaletteShortcut,
+  resetCommandPaletteBus,
+} from '../lib/command-palette.js';
+export {
+  normalizeCombo,
+  eventToCombo,
+  matchesCombo,
+  formatCombo,
+  detectKeybindingConflicts,
+  createKeybindingsRegistry,
+} from '../lib/keybindings.js';
+export {
+  parseColor,
+  compositeOver,
+  relativeLuminance,
+  contrastRatio,
+  evaluateContrast,
+  pickAccessibleText,
+} from '../lib/contrast.js';
