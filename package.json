@@ -52,6 +52,10 @@
       "types": "./src/lib/icons.d.ts",
       "default": "./src/lib/icons.js"
     },
+    "./montaje.css": {
+      "types": "./src/tokens/css.d.ts",
+      "default": "./src/tokens/montaje.css"
+    },
     "./motion": {
       "types": "./src/lib/motion.d.ts",
       "default": "./src/lib/motion.js"

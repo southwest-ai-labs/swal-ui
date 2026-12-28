@@ -28,6 +28,7 @@ export declare const PrefsEditor: Component;
 export declare const OnboardingWizard: Component;
 export declare const ThemeModeSwitch: Component;
 export declare const LocaleSwitcher: Component;
+export declare const SettingsShell: Component;
 export declare const Icon: Component;
 export declare const MobileNav: Component;
 export declare const ConsentBanner: Component;

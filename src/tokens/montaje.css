@@ -1,0 +1,51 @@
+/* ============================================================
+   @swal/ui — Tema "Montaje" (Editorial / Sala de Montaje)
+   Inspirado en la portada editorial de StudioCom (Archivo Variable + pistas cromáticas).
+   Soporta [data-theme="montaje"] (oscuro cinematográfico) y [data-theme="montaje-light"] (hueso editorial).
+   ============================================================ */
+
+:root {
+  --montaje-amber: #ffb340;
+  --montaje-rose: #ff8ba0;
+  --montaje-teal: #2fc7b2;
+  --montaje-gold: #e8d94a;
+  --montaje-indigo: #9aa4ff;
+  --montaje-sky: #63bdf5;
+  --montaje-playhead: #ff5140;
+  --montaje-clip-ink: #171612;
+  --montaje-font-display: 'Archivo Variable', system-ui, -apple-system, sans-serif;
+}
+
+[data-theme="montaje"] {
+  --swal-bg: #111110;
+  --swal-surface: #191917;
+  --swal-surface-elevated: #22221f;
+  --swal-text: #f2efe6;
+  --swal-text-secondary: #c9c4b8;
+  --swal-text-muted: #9e998c;
+  --swal-border: rgba(242, 239, 230, 0.14);
+  --swal-border-strong: rgba(242, 239, 230, 0.28);
+  --swal-hover: rgba(242, 239, 230, 0.07);
+  --swal-accent: #ff5140;
+  --swal-on-accent: #171612;
+  --swal-font: var(--montaje-font-display);
+  --swal-radius: 10px;
+  color-scheme: dark;
+}
+
+[data-theme="montaje-light"] {
+  --swal-bg: #faf9f5;
+  --swal-surface: #ffffff;
+  --swal-surface-elevated: #f2efe6;
+  --swal-text: #171612;
+  --swal-text-secondary: #4a473f;
+  --swal-text-muted: #666257;
+  --swal-border: rgba(23, 22, 18, 0.14);
+  --swal-border-strong: rgba(23, 22, 18, 0.28);
+  --swal-hover: rgba(23, 22, 18, 0.05);
+  --swal-accent: #e5301f;
+  --swal-on-accent: #ffffff;
+  --swal-font: var(--montaje-font-display);
+  --swal-radius: 10px;
+  color-scheme: light;
+}
