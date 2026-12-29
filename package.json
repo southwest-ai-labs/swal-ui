@@ -32,6 +32,10 @@
       "types": "./src/lib/backup.d.ts",
       "default": "./src/lib/backup.js"
     },
+    "./board": {
+      "types": "./src/lib/board.d.ts",
+      "default": "./src/lib/board.js"
+    },
     "./bone-taller.css": {
       "types": "./src/tokens/css.d.ts",
       "default": "./src/tokens/bone-taller.css"
@@ -91,6 +95,10 @@
     "./storage": {
       "types": "./src/lib/storage.d.ts",
       "default": "./src/lib/storage.js"
+    },
+    "./studio.css": {
+      "types": "./src/tokens/css.d.ts",
+      "default": "./src/tokens/studio.css"
     },
     "./taller.css": {
       "types": "./src/tokens/css.d.ts",

@@ -11,7 +11,18 @@ extrajo del dashboard de synapse-trading el 2026-07-30 y llega a npm como
 
 ## [Unreleased]
 
-Nada pendiente.
+### Added
+
+- **Studio theme** (`@swal/ui/studio.css`): `data-theme="studio"` (dark) and `studio-light`,
+  with six colour tracks (`--studio-N` for thin marks, `--studio-N-field` for filled areas).
+- **`<WidgetBoard />`** and `@swal/ui/board`: switchable views, drag with mouse, touch and
+  keyboard, resizing, per-widget options, colour, density, undo, reset and local persistence.
+- `TimelineStrip`, `FocusQueue`, `StatTile`, `StageStrip`, `RowList`, `ColumnChart`, `SegmentBar`.
+- `themeBootScript({ system })`: theme pair to use when nobody has chosen one, following the OS.
+
+### Changed
+
+- `setTheme()` is typed to accept any `data-theme` value, as it already did at runtime.
 
 ## [0.2.1] — 2026-10-11
 

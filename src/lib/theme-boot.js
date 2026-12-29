@@ -20,13 +20,20 @@ export const NAV_BOOT_SCRIPT = '(function(){document.documentElement.classList.a
 
 /**
  * Devuelve el codigo JS (IIFE) del script de arranque.
- * @param {{ themeKey?: string, fontKey?: string, themes?: string[] }} [opts]
+ * @param {{ themeKey?: string, fontKey?: string, themes?: string[], system?: { light: string, dark: string } }} [opts]
  *   `themes`: valores guardados que se aceptan como data-theme.
+ *   `system`: temas que se aplican cuando no hay eleccion guardada, segun el sistema
+ *   (p. ej. { light: 'studio-light', dark: 'studio' }). Sin el, decide el CSS (Bone).
  */
 export function themeBootScript(opts = {}) {
   const themeKey = opts.themeKey ?? THEME_STORAGE_KEY;
   const fontKey = opts.fontKey ?? FONT_STORAGE_KEY;
   const themes = opts.themes ?? DEFAULT_THEMES;
+  const system = opts.system
+    ? `var y=${JSON.stringify([opts.system.light, opts.system.dark])},q=matchMedia("(prefers-color-scheme: dark)");` +
+      'd.setAttribute("data-system-themes",y.join(" "));' +
+      `var z=function(){if(!localStorage.getItem(${JSON.stringify(themeKey)}))d.setAttribute("data-theme",y[q.matches?1:0])};z();q.addEventListener("change",z);`
+    : '';
   return (
     '(function(){try{' +
     'var d=document.documentElement;d.classList.add("js");' +
@@ -34,6 +41,7 @@ export function themeBootScript(opts = {}) {
     `if(${JSON.stringify(themes)}.indexOf(t)>-1)d.setAttribute("data-theme",t);` +
     `var f=localStorage.getItem(${JSON.stringify(fontKey)});` +
     'if(f&&/^[a-z0-9-]+$/i.test(f))d.setAttribute("data-font",f);' +
+    system +
     '}catch(e){/* localStorage bloqueado: se sigue al sistema */}})();'
   );
 }
@@ -44,15 +52,17 @@ export const THEME_BOOT_SCRIPT = themeBootScript();
 /**
  * Fija el tema en runtime y lo persiste. 'system' borra la eleccion y deja que
  * el CSS siga al sistema.
- * @param {'light'|'dark'|'system'} theme
+ * @param {string} theme 'system' o un valor de data-theme
  */
 export function setTheme(theme, opts = {}) {
   const key = opts.themeKey ?? THEME_STORAGE_KEY;
   const root = document.documentElement;
   try {
     if (theme === 'system') {
-      root.removeAttribute('data-theme');
       localStorage.removeItem(key);
+      const [light, dark] = (root.dataset.systemThemes ?? '').split(' ');
+      if (dark) root.setAttribute('data-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? dark : light);
+      else root.removeAttribute('data-theme');
     } else {
       root.setAttribute('data-theme', theme);
       localStorage.setItem(key, theme);

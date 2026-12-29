@@ -31,6 +31,27 @@ export { default as ThemeModeSwitch } from './ThemeModeSwitch.svelte';
 export { default as LocaleSwitcher } from './LocaleSwitcher.svelte';
 export { default as SettingsShell } from './SettingsShell.svelte';
 
+// Tablero de widgets y sus piezas (tema Studio)
+export { default as WidgetBoard } from './WidgetBoard.svelte';
+export { default as TimelineStrip } from './TimelineStrip.svelte';
+export { default as FocusQueue } from './FocusQueue.svelte';
+export { default as StatTile } from './StatTile.svelte';
+export { default as StageStrip } from './StageStrip.svelte';
+export { default as RowList } from './RowList.svelte';
+export { default as ColumnChart } from './ColumnChart.svelte';
+export { default as SegmentBar } from './SegmentBar.svelte';
+export {
+  BOARD_COLUMNS,
+  BOARD_HEIGHTS,
+  BOARD_WIDTHS,
+  packBoard,
+  moveWidget,
+  resolveItems,
+  resolveOptions,
+  loadBoard,
+  saveBoard,
+} from '../lib/board.js';
+
 // Generic app shell (extracted from the Fize redesign)
 export { default as Icon } from './Icon.svelte';
 export { default as MobileNav } from './MobileNav.svelte';

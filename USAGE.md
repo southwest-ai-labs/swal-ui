@@ -453,6 +453,46 @@ Composable, unbranded application shell extracted from production SWAL apps.
 
 ---
 
+### `<WidgetBoard>`
+
+A dashboard people arrange themselves. The app supplies widgets, factory views and a snippet that renders each widget.
+
+```svelte
+<script>
+  import { WidgetBoard, StatTile } from '@swal/ui';
+
+  const widgets = [
+    { id: 'income', title: 'Ingresos', tone: 5, href: '/ingresos', linkLabel: 'Ver',
+      options: [{ key: 'months', label: 'Meses', type: 'select', default: 6,
+                  choices: [{ value: 3, label: '3' }, { value: 6, label: '6' }] }] },
+    { id: 'tasks', title: 'Tareas', tone: 3 },
+  ];
+  const views = [
+    { id: 'today', label: 'Hoy', items: [{ id: 'income', w: 4, h: 1, fill: true }, { id: 'tasks', w: 8, h: 2 }] },
+    { id: 'week', label: 'Semana', surface: 'lines', items: [{ id: 'tasks', w: 12, h: 2 }] },
+  ];
+</script>
+
+<WidgetBoard {widgets} {views} storageKey="my-app-board">
+  {#snippet widget(id, { options })}
+    {#if id === 'income'}<StatTile value="1.595" unit="USD" note={`${options.months} meses`} />{/if}
+  {/snippet}
+</WidgetBoard>
+```
+
+- `w` is 3, 4, 6, 8 or 12 (of 12 columns) and `h` is 1–4 rows. Only the **order** is stored; positions are computed for
+  12, 6 and 2 columns from the board's own width, and widgets stretch to close gaps.
+- `auto: true` on a widget appends it to every view until someone removes it (for example, something just pinned).
+- A saved widget that is not in `widgets` right now keeps its place and returns when it does.
+- Put `data-quiet` on a widget's content (or `quiet` on `StatTile`) to drop the colour fill while there is nothing to see.
+- Layout is saved in `localStorage` under `storageKey`: per browser, not synced. All text can be replaced with `labels`.
+- Props: `widgets`, `views`, `storageKey`, `view` and `editing` (bindable), `widget`, `lead`, `labels`, `testid`, `gridTestid`,
+  `onviewchange`, `onremove`. Method: `show(viewId)`.
+
+Pieces for widget bodies, all usable on their own: `StatTile`, `RowList`, `StageStrip`, `SegmentBar`, `ColumnChart`,
+`TimelineStrip` (days with tracks and a playhead) and `FocusQueue` (a prioritised list with one item open).
+Horizontal strips carry `data-scroll-x`, so overflow checks can tell an intended scroller from a layout bug.
+
 ### `<GlobalTicker>`
 
 Real-time metric ticker ribbon for telemetry streams.
@@ -592,6 +632,37 @@ A technical drawing aesthetic featuring architectural grid lines, chamfered corn
 ```html
 <html data-theme="taller"> <!-- or "taller-dark" -->
 ```
+
+### Studio Theme
+
+Near-black / near-white neutrals, hairline borders and six colour tracks. Used by StudioCom.
+
+```css
+@import '@swal/ui/tokens';
+@import '@swal/ui/studio.css';
+```
+
+```html
+<html data-theme="studio"> <!-- or "studio-light" -->
+```
+
+To follow the operating system until the person chooses a theme:
+
+```js
+themeBootScript({
+  themes: ['studio', 'studio-light', 'light', 'dark'],
+  system: { light: 'studio-light', dark: 'studio' },
+});
+```
+
+| Token | Use |
+|---|---|
+| `--studio-1` … `--studio-6` | Thin marks: bars, dots, lines (≥ 3:1 on both surfaces) |
+| `--studio-1-field` … `--studio-6-field` | Filled areas; text on top is always `--studio-field-ink` (≥ 7:1) |
+| `--studio-head` | The playhead and "now". Do not use it as a seventh track |
+
+Track order is fixed: neighbours were checked for colour-vision deficiency. Neighbouring tracks still need a label.
+The theme names `Archivo Variable` first; load it in the app (`@fontsource-variable/archivo`) or it falls back to the system font.
 
 ### Typography Presets (`data-font`)
 
@@ -744,7 +815,7 @@ The design system is available for Flutter as the Dart package `swal_ui`. See [`
 
 | Export Path | Contents |
 |---|---|
-| `@swal/ui` | All 30 Svelte 5 components and core library helpers |
+| `@swal/ui` | All Svelte 5 components and core library helpers |
 | `@swal/ui/components/*.svelte` | Individual component entry points |
 | `@swal/ui/tokens` / `@swal/ui/tokens.css` | Bone theme custom properties (`theme.css`) |
 | `@swal/ui/colors` | Raw color palette variables (`colors.css`) |
@@ -753,6 +824,8 @@ The design system is available for Flutter as the Dart package `swal_ui`. See [`
 | `@swal/ui/ui.css` | Compiled component styling rules |
 | `@swal/ui/bone-taller.css` | Bone Taller accent layer (`data-accent="taller"`) |
 | `@swal/ui/taller.css` | Taller blueprint dual theme |
+| `@swal/ui/studio.css` | Studio dual theme and colour tracks |
+| `@swal/ui/board` | Pure layout and persistence helpers behind `WidgetBoard` |
 | `@swal/ui/antigravity.css` | Antigravity dual theme |
 | `@swal/ui/tikpro.css` | TikPro high-contrast sci-fi telemetry theme |
 | `@swal/ui/theme-mode` | Theme mode helpers: `getThemeMode()`, `setThemeMode()`, `themeModeScript()` |
