@@ -711,6 +711,70 @@ themeBootScript({
 Track order is fixed: neighbours were checked for colour-vision deficiency. Neighbouring tracks still need a label.
 The theme names `Archivo Variable` first; load it in the app (`@fontsource-variable/archivo`) or it falls back to the system font.
 
+### Talonario Theme
+
+For apps that count things: inventory, point of sale, purchasing, warehouses. It comes from the invoice pad with
+carbon copies: the white sheet by day, the carbon paper by night. Used by Shelf.
+
+```css
+@import '@swal/ui/tokens';
+@import '@swal/ui/talonario.css';
+@import '@swal/ui/inventory.css'; /* optional: labels, ledger, perforated sheet */
+@import '@swal/ui/scroll.css';    /* optional: scroll-linked motion, works with any theme */
+```
+
+The stylesheet points to its own font files. With Vite and `@tailwindcss/postcss`, import it from JavaScript, after your
+main stylesheet (`import '@swal/ui/talonario.css'`): inside a CSS `@import`, the production build leaves those URLs
+unresolved. For an offline app, add `woff2` to the precached files.
+
+```html
+<html data-theme="talonario"> <!-- or "talonario-dark" -->
+```
+
+```js
+themeBootScript({
+  themes: ['talonario', 'talonario-dark'],
+  system: { light: 'talonario', dark: 'talonario-dark' },
+});
+```
+
+| Token | Use |
+|---|---|
+| `--tal-1` … `--tal-5` | Thin marks: bars, dots, lines (≥ 3:1 on every surface) |
+| `--tal-1-field` … `--tal-5-field` | Copy paper: white, pink, yellow, sky, green. Text on top is always `--tal-field-ink` (≥ 7:1) |
+| `--tal-2-band`, `--tal-3-band`, `--tal-4-band` | Full-width bands. They dim at night; text on top is `--swal-text` |
+| `--tal-carbon` / `--tal-on-carbon` | Solid carbon blue, the same in both modes |
+| `--tal-display` | Extra-condensed face for prices, balances and large titles |
+
+The fonts (Sofia Sans, Latin and Latin Extended) ship inside the package and need no network. Other scripts use the system font.
+
+### Inventory pieces
+
+`inventory.css` has no scope and no framework. With any theme other than Talonario it falls back to `--swal-*` tokens.
+
+```svelte
+<StockLabel name="Café 500 g" price="$ 18.900" stock={4} low={5} />
+<StockLedger title="Café 500 g" opening={0} locale="es-CO"
+  rows={[{ label: 'Compra recibida', note: 'Orden 118', change: 24 }, { label: 'Venta', change: -3 }]} />
+```
+
+`StockLabel` turns yellow at `low` or fewer units and pink at zero. `StockLedger` works out the running balance itself,
+so it can never disagree with the rows. Both take `labels` for translation. For a perforated sheet, add `swal-sheet`
+and set `--sheet` / `--sheet-ink`.
+
+### Scroll motion
+
+| Class | Effect |
+|---|---|
+| `swal-scroll-rise` | The block finishes sliding into place as it enters |
+| `swal-scroll-print` | It comes out from top to bottom, like paper from a printer |
+| `swal-scroll-fan` | Stacked children spread apart. Give each child `--i` (0, 1, 2…) and the parent `--fan-x`, `--fan-y`, `--fan-r` |
+| `swal-scroll-drift` | Moves slower than the page (`--drift`, 60px) |
+| `swal-scroll-progress` | A bar that tracks how far the page has scrolled |
+
+CSS scroll timelines only, no JavaScript. Without browser support, or with reduced motion on, everything sits in its
+final position. An ancestor with `overflow: hidden` captures the timeline: use `overflow: clip` instead.
+
 ### Typography Presets (`data-font`)
 
 Four opt-in typography presets configured via `data-font`:
@@ -872,6 +936,9 @@ The design system is available for Flutter as the Dart package `swal_ui`. See [`
 | `@swal/ui/bone-taller.css` | Bone Taller accent layer (`data-accent="taller"`) |
 | `@swal/ui/taller.css` | Taller blueprint dual theme |
 | `@swal/ui/studio.css` | Studio dual theme and colour tracks |
+| `@swal/ui/talonario.css` | Talonario dual theme, with its fonts |
+| `@swal/ui/inventory.css` | Stock label, ledger and perforated sheet, unscoped |
+| `@swal/ui/scroll.css` | Scroll-linked motion classes |
 | `@swal/ui/board` | Pure layout and persistence helpers behind `WidgetBoard` |
 | `@swal/ui/antigravity.css` | Antigravity dual theme |
 | `@swal/ui/tikpro.css` | TikPro high-contrast sci-fi telemetry theme |

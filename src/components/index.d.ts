@@ -36,6 +36,8 @@ export declare const DecisionRow: Component;
 export declare const ExpandList: Component;
 export declare const Disclosure: Component;
 export declare const StatTile: Component;
+export declare const StockLabel: Component;
+export declare const StockLedger: Component;
 export declare const StageStrip: Component;
 export declare const RowList: Component;
 export declare const ColumnChart: Component;

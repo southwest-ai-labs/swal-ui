@@ -11,6 +11,8 @@ extrajo del dashboard de synapse-trading el 2026-07-30 y llega a npm como
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-29
+
 ### Added
 
 - **Studio theme** (`@swal/ui/studio.css`): `data-theme="studio"` (dark) and `studio-light`,
@@ -20,6 +22,11 @@ extrajo del dashboard de synapse-trading el 2026-07-30 y llega a npm como
 - `TimelineStrip`, `FocusQueue`, `StatTile`, `StageStrip`, `RowList`, `ColumnChart`, `SegmentBar`.
 - `DecisionRow` (a request to accept or reject), `ExpandList` (compact rows that open in place) and `Disclosure` (forms and details that open on demand).
 - `Tabs`: arrow keys, Home/End, `count`, `controls`, `onchange`, linkable `hash` and sideways scrolling. Existing usage is unchanged.
+- **Talonario theme** (`@swal/ui/talonario.css`): `data-theme="talonario"` (light) and `talonario-dark`,
+  for apps that count things. White sheet by day, carbon paper by night. Bundles Sofia Sans (OFL), so it works offline.
+- **Inventory pieces** (`@swal/ui/inventory.css`): `.swal-stock-label`, `.swal-ledger` and `.swal-sheet` for any
+  framework, plus `<StockLabel />` and `<StockLedger />` for Svelte.
+- **Scroll motion** (`@swal/ui/scroll.css`): CSS-only `rise`, `print`, `fan`, `drift` and `progress` classes.
 - `themeBootScript({ system })`: theme pair to use when nobody has chosen one, following the OS.
 
 ### Changed
