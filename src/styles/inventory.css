@@ -1,0 +1,78 @@
+/* ═══════════════════════════════════════════════════════════════
+   @swal/ui — Piezas de inventario (CSS sin scope, para cualquier framework)
+     .swal-stock-label   etiqueta de estante: precio, código y cuánto queda
+     .swal-ledger        tarjeta de movimientos con saldo
+     .swal-sheet         hoja de talonario con borde perforado
+   Usan los tokens del tema Talonario y caen a los --swal-* en cualquier otro.
+   En Svelte: <StockLabel /> y <StockLedger /> pintan estas mismas clases.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Etiqueta de estante ─── */
+.swal-stock-label {
+  container-type: inline-size;
+  display: block;
+  min-width: 0;
+  padding: 7px 10px 8px;
+  border-radius: 3px;
+  background: var(--tal-1-field, #fff);
+  color: var(--tal-field-ink, #1b1147);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.16), 0 6px 12px -8px rgba(0, 0, 0, 0.5);
+  font-family: var(--swal-font);
+  line-height: 1.15;
+  text-align: start;
+  transition: background-color 0.25s;
+}
+.swal-stock-label[data-state='low'] { background: var(--tal-3-field, #ffe15c); }
+.swal-stock-label[data-state='out'] { background: var(--tal-2-field, #ffc2cf); }
+.swal-stock-label .name {
+  display: block;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.swal-stock-label .price {
+  display: block;
+  font-family: var(--tal-display, var(--swal-font));
+  font-size: clamp(1.5rem, 21cqi, 2.6rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+}
+.swal-stock-label .foot {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+.swal-stock-label .left { font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Barras decorativas: no codifican nada y por eso van con aria-hidden. */
+.swal-stock-label .bars {
+  flex: 0 1 46px;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px, currentColor 3px 5px, transparent 5px 6px, currentColor 6px 7px, transparent 7px 10px);
+}
+@container (max-width: 104px) { .swal-stock-label .bars { display: none; } }
+
+/* ─── Hoja con perforación ─── */
+.swal-sheet {
+  background: var(--sheet, var(--swal-surface));
+  color: var(--sheet-ink, var(--swal-text));
+  -webkit-mask: radial-gradient(circle at 50% 0, transparent var(--hole, 5px), #000 calc(var(--hole, 5px) + 0.5px)) 50% 0 / calc(var(--hole, 5px) * 3.4) 100% repeat-x;
+  mask: radial-gradient(circle at 50% 0, transparent var(--hole, 5px), #000 calc(var(--hole, 5px) + 0.5px)) 50% 0 / calc(var(--hole, 5px) * 3.4) 100% repeat-x;
+}
+
+/* ─── Tarjeta de movimientos ─── */
+.swal-ledger { width: 100%; border-collapse: collapse; font-family: var(--swal-font); font-variant-numeric: tabular-nums; }
+.swal-ledger caption { padding: 0 0 10px; font-size: 1.125rem; font-weight: 750; text-align: start; }
+.swal-ledger :is(th, td) { height: 40px; padding: 4px 10px; border-bottom: 1px solid var(--tal-rule, var(--swal-border)); text-align: end; vertical-align: middle; }
+.swal-ledger :is(th, td) + :is(th, td) { border-inline-start: 1px solid var(--tal-rule, var(--swal-border)); }
+.swal-ledger :is(th, td):first-child { width: 58%; padding-inline-start: 0; text-align: start; }
+.swal-ledger :is(th, td):last-child { padding-inline-end: 0; }
+.swal-ledger thead th { height: 32px; border-bottom: 2px solid var(--tal-1, var(--swal-accent)); color: var(--swal-text-secondary); font-size: 0.875rem; font-weight: 600; }
+.swal-ledger .in { color: var(--swal-success); font-weight: 750; }
+.swal-ledger .out { color: var(--swal-danger); font-weight: 750; }
+.swal-ledger .balance { font-weight: 800; }
+.swal-ledger small { display: block; color: var(--swal-text-muted); font-size: 0.8125rem; }

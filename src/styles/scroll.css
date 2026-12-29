@@ -1,0 +1,31 @@
+/* ═══════════════════════════════════════════════════════════════
+   @swal/ui — Movimiento ligado al scroll (solo CSS, sin JavaScript)
+     .swal-scroll-rise       el bloque termina de subir a su sitio al entrar
+     .swal-scroll-print      sale de arriba abajo, como de una impresora
+     .swal-scroll-fan > *    hojas apiladas que se abren; cada hija lleva --i (0, 1, 2…)
+     .swal-scroll-drift      se desplaza más lento que la página (--drift, 60px)
+     .swal-scroll-progress   barra que mide el avance de la página
+
+   Sin soporte o con «reducir movimiento», todo queda visible en su posición final.
+   Ningún efecto oculta texto del todo: el contenido nunca depende de la animación.
+   ═══════════════════════════════════════════════════════════════ */
+/* Los valores de partida van dentro de var(): declararlos aquí pisaría los de la app según el orden de carga. */
+.swal-scroll-fan > * { transform: translate(calc(var(--i, 0) * var(--fan-x, 0px)), calc(var(--i, 0) * var(--fan-y, 0px))) rotate(calc(var(--i, 0) * var(--fan-r, 0deg))); }
+.swal-scroll-progress { transform-origin: 0 50%; }
+[dir='rtl'] .swal-scroll-progress { transform-origin: 100% 50%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .swal-scroll-rise { animation: swal-scroll-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .swal-scroll-print { animation: swal-scroll-print linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+    .swal-scroll-drift { animation: swal-scroll-drift linear both; animation-timeline: view(); }
+    .swal-scroll-progress { animation: swal-scroll-progress linear both; animation-timeline: scroll(root block); }
+    .swal-scroll-fan { view-timeline: --swal-fan block; }
+    .swal-scroll-fan > * { animation: swal-scroll-fan linear both; animation-timeline: --swal-fan; animation-range: entry 45% cover 48%; }
+  }
+}
+@keyframes swal-scroll-rise { from { transform: translateY(56px); } }
+@keyframes swal-scroll-print { from { clip-path: inset(0 0 62% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes swal-scroll-drift { from { transform: translateY(calc(var(--drift, 60px) * -1)); } to { transform: translateY(var(--drift, 60px)); } }
+@keyframes swal-scroll-progress { from { transform: scaleX(0); } }
+@keyframes swal-scroll-fan { from { transform: translate(calc(var(--i, 0) * 5px), calc(var(--i, 0) * 5px)); } }

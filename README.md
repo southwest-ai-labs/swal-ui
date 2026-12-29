@@ -20,6 +20,7 @@
 - 🌍 **RTL & Top 20 Locale Ready**: Dedicated logical-property stylesheet (`@swal/ui/rtl.css`) and `<LocaleSwitcher />` component supporting LTR/RTL (`ar`, `ur`) and `swal:localechange` events.
 - 🎬 **Montaje Editorial Theme & T3-Inspired Settings**: Editorial film-desk theme (`@swal/ui/montaje.css`, dark `#111110` and light `#faf9f5` with `Archivo Variable` and chromatic track tokens) and `<SettingsShell />` (2-column settings hub with `/` keyboard search, grouped cards, accessible switches and RTL support).
 - 🎛️ **Studio Theme & Widget Board**: neutral, hairline-based dual theme (`@swal/ui/studio.css`) with six colour tracks, and `<WidgetBoard />`: several switchable views, pointer/touch/keyboard drag, resizing, per-widget options, undo and a layout that reflows to 12, 6 or 2 columns. Companion pieces: `TimelineStrip`, `FocusQueue`, `StatTile`, `StageStrip`, `RowList`, `ColumnChart`, `SegmentBar`, `DecisionRow`, `ExpandList`, `Disclosure`.
+- 🧾 **Talonario Theme & Inventory Pieces**: dual theme for apps that count things (`@swal/ui/talonario.css`), with stock labels, a running-balance ledger and CSS-only scroll motion for any framework.
 - 🛠️ **TypeScript & Tailwind Support**: Pre-configured token definitions and Tailwind integration maps.
 - 📱 **Cross-Platform Parity**: Official Flutter companion package (`swal_ui`) generated directly from CSS tokens.
 

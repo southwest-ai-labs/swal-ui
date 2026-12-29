@@ -39,6 +39,8 @@ export { default as DecisionRow } from './DecisionRow.svelte';
 export { default as ExpandList } from './ExpandList.svelte';
 export { default as Disclosure } from './Disclosure.svelte';
 export { default as StatTile } from './StatTile.svelte';
+export { default as StockLabel } from './StockLabel.svelte';
+export { default as StockLedger } from './StockLedger.svelte';
 export { default as StageStrip } from './StageStrip.svelte';
 export { default as RowList } from './RowList.svelte';
 export { default as ColumnChart } from './ColumnChart.svelte';

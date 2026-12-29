@@ -1,0 +1,168 @@
+/* ============================================================
+   @swal/ui — Tema "Talonario"
+   El de las apps que cuentan cosas: inventario, caja, compras, bodega.
+   Sale del talonario de facturas con copias: de día es la hoja, de noche el papel carbón.
+
+     <html data-theme="talonario">        claro
+     <html data-theme="talonario-dark">   oscuro
+
+   Tres juegos de color, porque hacen trabajos distintos:
+     --tal-N         marca fina (barra, punto, línea). Más de 3:1 sobre las superficies de cada modo.
+     --tal-N-field   papel de copia; el texto encima es siempre --tal-field-ink, en los dos modos.
+     --tal-N-band    franja de página completa; de noche se apaga. El texto encima es --swal-text.
+   Orden: 1 carbón · 2 rosada · 3 amarilla · 4 celeste · 5 verde.
+
+   Las fuentes van dentro del paquete (Sofia Sans, licencia OFL) para que funcionen sin conexión.
+   ============================================================ */
+@font-face {
+  font-family: 'Sofia Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../fonts/sofia-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sofia Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../fonts/sofia-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url('../fonts/sofia-sans-extra-condensed-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url('../fonts/sofia-sans-extra-condensed-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --tal-field-ink: #1b1147;
+  --tal-field-red: #a80f28;
+  --tal-1-field: #ffffff;
+  --tal-2-field: #ffc2cf;
+  --tal-3-field: #ffe15c;
+  --tal-4-field: #a9dcff;
+  --tal-5-field: #b5ecc9;
+  --tal-carbon: #2c179f;
+  --tal-on-carbon: #ffffff;
+  --tal-display: 'Sofia Sans Extra Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --tal-ease: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+[data-theme='talonario'] {
+  color-scheme: light;
+  --tal-1: #5a45e0;
+  --tal-2: #d6336c;
+  --tal-3: #a17a00;
+  --tal-4: #1a84c4;
+  --tal-5: #1a8f63;
+  --tal-2-band: #ffc2cf;
+  --tal-3-band: #ffe15c;
+  --tal-4-band: #a9dcff;
+  --tal-rule: #d9cfe6;
+  --swal-bg: #f6f1f8;
+  --swal-surface: #ffffff;
+  --swal-surface-hover: #f1eaf5;
+  --swal-surface-active: #ebe4f0;
+  --swal-elevated: #ffffff;
+  --swal-elevated-850: #f1eaf5;
+  --swal-surface-elevated: #ffffff;
+  --swal-overlay: rgba(27, 17, 71, 0.5);
+  --swal-void: #f6f1f8;
+  --swal-text: #1b1147;
+  --swal-text-secondary: #4b4170;
+  --swal-text-muted: #665c88;
+  --swal-text-faint: #8c83a8;
+  --swal-text-inverse: #ffffff;
+  --swal-border: #ddd3e6;
+  --swal-border-light: #e8e0ee;
+  --swal-border-strong: #b3a6c9;
+  --swal-border-control: #8c80ab;
+  --swal-hover: rgba(58, 31, 209, 0.06);
+  --swal-accent: #3a1fd1;
+  --swal-accent-hover: #2c179f;
+  --swal-accent-muted: rgba(58, 31, 209, 0.1);
+  --swal-accent-orange: #8a4b00;
+  --swal-accent-orange-muted: rgba(138, 75, 0, 0.12);
+  --swal-on-accent: #ffffff;
+  --swal-accent-contrast: #ffffff;
+  --swal-on-danger: #ffffff;
+  --swal-success: #0b6b45;
+  --swal-warning: #8a4b00;
+  --swal-danger: #c0132f;
+  --swal-info: #0b5fa8;
+  --swal-success-muted: rgba(11, 107, 69, 0.1);
+  --swal-warning-muted: rgba(138, 75, 0, 0.12);
+  --swal-danger-muted: rgba(192, 19, 47, 0.09);
+  --swal-info-muted: rgba(11, 95, 168, 0.1);
+  --swal-shadow-sm: 0 1px 0 rgba(27, 17, 71, 0.08);
+  --swal-shadow: 0 10px 24px -16px rgba(27, 17, 71, 0.35);
+  --swal-shadow-lg: 0 28px 56px -28px rgba(27, 17, 71, 0.45);
+  --swal-font: 'Sofia Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --swal-radius: 6px;
+}
+
+[data-theme='talonario-dark'] {
+  color-scheme: dark;
+  --tal-1: #9d8cff;
+  --tal-2: #ff86a5;
+  --tal-3: #e6c233;
+  --tal-4: #63b9f2;
+  --tal-5: #4cc790;
+  --tal-2-band: #2a1650;
+  --tal-3-band: #1f1a52;
+  --tal-4-band: #14245c;
+  --tal-rule: #3a2f78;
+  --swal-bg: #120c33;
+  --swal-surface: #1b1447;
+  --swal-surface-hover: #231a56;
+  --swal-surface-active: #2c2268;
+  --swal-elevated: #211850;
+  --swal-elevated-850: #1b1447;
+  --swal-surface-elevated: #261d5c;
+  --swal-overlay: rgba(8, 4, 28, 0.72);
+  --swal-void: #0c0726;
+  --swal-text: #f6efff;
+  --swal-text-secondary: #c9bfe8;
+  --swal-text-muted: #a398cc;
+  --swal-text-faint: #7d72a8;
+  --swal-text-inverse: #1b1147;
+  --swal-border: #34296f;
+  --swal-border-light: #2b2160;
+  --swal-border-strong: #594b9e;
+  --swal-border-control: #7869bd;
+  --swal-hover: rgba(255, 179, 196, 0.08);
+  --swal-accent: #ffb3c4;
+  --swal-accent-hover: #ffc9d5;
+  --swal-accent-muted: rgba(255, 179, 196, 0.15);
+  --swal-accent-orange: #ffd84d;
+  --swal-accent-orange-muted: rgba(255, 216, 77, 0.14);
+  --swal-on-accent: #1b1147;
+  --swal-accent-contrast: #1b1147;
+  --swal-on-danger: #1b1147;
+  --swal-success: #6fe0ab;
+  --swal-warning: #ffd84d;
+  --swal-danger: #ff8d94;
+  --swal-info: #8fcbff;
+  --swal-success-muted: rgba(111, 224, 171, 0.14);
+  --swal-warning-muted: rgba(255, 216, 77, 0.14);
+  --swal-danger-muted: rgba(255, 141, 148, 0.15);
+  --swal-info-muted: rgba(143, 203, 255, 0.14);
+  --swal-shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.4);
+  --swal-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.8);
+  --swal-shadow-lg: 0 30px 60px -26px rgba(0, 0, 0, 0.9);
+  --swal-font: 'Sofia Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --swal-radius: 6px;
+}
