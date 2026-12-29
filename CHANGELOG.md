@@ -11,6 +11,10 @@ extrajo del dashboard de synapse-trading el 2026-07-30 y llega a npm como
 
 ## [Unreleased]
 
+### Added
+
+- **`<CalendarBoard />`** and `@swal/ui/calendar`: month or week with events that move by drag or keyboard, drops from outside, and an agenda layout on narrow containers.
+
 ## [0.3.0] — 2026-12-29
 
 ### Added

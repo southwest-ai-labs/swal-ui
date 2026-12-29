@@ -34,6 +34,7 @@ export declare const TimelineStrip: Component;
 export declare const FocusQueue: Component;
 export declare const DecisionRow: Component;
 export declare const ExpandList: Component;
+export declare const CalendarBoard: Component;
 export declare const Disclosure: Component;
 export declare const StatTile: Component;
 export declare const StockLabel: Component;

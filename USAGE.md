@@ -500,6 +500,25 @@ Composable, unbranded application shell extracted from production SWAL apps.
 
 ---
 
+### `<CalendarBoard>`
+
+A month or a week whose events move between days. It reads as an agenda when its container is narrow.
+
+```svelte
+<CalendarBoard bind:view bind:anchor today="2026-12-29" label="Content calendar"
+  events={[{ id: 'a', date: '2026-12-30', time: '18:00', title: 'Teaser', meta: 'YouTube', tone: 1, movable: true }]}
+  onselect={(id) => …} onmove={(id, date) => …} onadd={(date) => …} />
+```
+
+- Dates are civil days (`YYYY-MM-DD`) and times are local (`HH:MM`): there is no time zone conversion. The app passes `today`.
+- The component never changes `events`: `onmove` reports the new day and the app updates the list, or not.
+- `movable` events are dragged with the mouse, or moved with Alt + arrow keys. HTML drag does not exist on touch, so also offer a date field.
+- To drop something from outside, store its id on `dragstart`: `e.dataTransfer.setData('text/x-swal-event', id)`.
+- `state` is `done` or `late`; `href` turns an event into a link. `weekStart` (1 = Monday), `locale`, `max` per day and `labels` are optional.
+- `@swal/ui/calendar` exports the date helpers: `isDate`, `addDays`, `addMonths`, `weekDays`, `monthDays`, `shiftPeriod`, `groupByDate`.
+
+---
+
 ### `<WidgetBoard>`
 
 A dashboard people arrange themselves. The app supplies widgets, factory views and a snippet that renders each widget.

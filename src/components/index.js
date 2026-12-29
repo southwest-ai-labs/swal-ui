@@ -37,6 +37,7 @@ export { default as TimelineStrip } from './TimelineStrip.svelte';
 export { default as FocusQueue } from './FocusQueue.svelte';
 export { default as DecisionRow } from './DecisionRow.svelte';
 export { default as ExpandList } from './ExpandList.svelte';
+export { default as CalendarBoard } from './CalendarBoard.svelte';
 export { default as Disclosure } from './Disclosure.svelte';
 export { default as StatTile } from './StatTile.svelte';
 export { default as StockLabel } from './StockLabel.svelte';

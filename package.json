@@ -40,6 +40,10 @@
       "types": "./src/tokens/css.d.ts",
       "default": "./src/tokens/bone-taller.css"
     },
+    "./calendar": {
+      "types": "./src/lib/calendar.d.ts",
+      "default": "./src/lib/calendar.js"
+    },
     "./colors": {
       "types": "./src/tokens/css.d.ts",
       "default": "./src/tokens/colors.css"
