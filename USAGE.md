@@ -363,15 +363,62 @@ Accessible tab switcher with keyboard navigation.
 
   let activeTab = $state('overview');
 
-  const items = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'metrics', label: 'Metrics' },
-    { id: 'logs', label: 'Logs' }
+  const tabs = [
+    { id: 'overview', label: 'Overview', controls: 'panel-overview' },
+    { id: 'tasks', label: 'Tasks', count: 4, controls: 'panel-tasks' },
   ];
 </script>
 
-<Tabs {items} bind:selected={activeTab} />
+<Tabs id="main" {tabs} bind:active={activeTab} label="Sections" hash />
+<section id="panel-overview" role="tabpanel" aria-labelledby="main-overview" hidden={activeTab !== 'overview'}>…</section>
 ```
+
+- Arrow keys, Home and End move between tabs (mirrored in RTL); only the active tab is in the tab order.
+- `hash` reads the open tab from the address (`/page#tasks`) and keeps it there, so a tab can be linked.
+- When tabs do not fit, the strip scrolls sideways. `onchange(id)` runs on every change.
+
+---
+
+### `<Disclosure>`
+
+Keeps forms, filters and secondary details closed until someone asks for them. Built on `<details>`.
+
+```svelte
+<Disclosure label="New task" bind:open>…form…</Disclosure>
+<Disclosure label="Show 12 older" variant="plain">…</Disclosure>
+```
+
+---
+
+### `<ExpandList>`
+
+Compact rows that open in place, one at a time. Good for lists people scan first and read later.
+
+```svelte
+<ExpandList label="Ideas" empty="No ideas yet." bind:open
+  items={[{ id: '1', title: 'Night shoot', meta: 'Main channel', trail: 'in script', tone: 3 }]}>
+  {#snippet detail(item)}<p>…</p><Button>Edit</Button>{/snippet}
+</ExpandList>
+```
+
+---
+
+### `<DecisionRow>`
+
+A request someone has to accept or reject: what changes comes first, who and when below, the rest folded.
+
+```svelte
+<DecisionRow source="Agent" time="expires tomorrow" urgent tone={4}
+  items={[{ id: 'a', label: 'Publish the teaser' }, { id: 'b', label: 'Schedule the short' }]}
+  title="2 changes" ontoggle={(id, checked) => …}>
+  {#snippet actions()}<Button>Approve</Button><Button variant="ghost">Reject</Button>{/snippet}
+  {#snippet details()}<p>Requested by…</p>{/snippet}
+</DecisionRow>
+```
+
+- With one item, its label is the title; with several, each one gets a checkbox and `ontoggle` reports it.
+- Default slot content (`children`) stays visible: use it for conflicts or permission notes.
+- Other props: `badge` (an amount, for example), `timeTitle`, `done` (already resolved), `detailsLabel`.
 
 ---
 

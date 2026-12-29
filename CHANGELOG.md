@@ -18,6 +18,8 @@ extrajo del dashboard de synapse-trading el 2026-07-30 y llega a npm como
 - **`<WidgetBoard />`** and `@swal/ui/board`: switchable views, drag with mouse, touch and
   keyboard, resizing, per-widget options, colour, density, undo, reset and local persistence.
 - `TimelineStrip`, `FocusQueue`, `StatTile`, `StageStrip`, `RowList`, `ColumnChart`, `SegmentBar`.
+- `DecisionRow` (a request to accept or reject), `ExpandList` (compact rows that open in place) and `Disclosure` (forms and details that open on demand).
+- `Tabs`: arrow keys, Home/End, `count`, `controls`, `onchange`, linkable `hash` and sideways scrolling. Existing usage is unchanged.
 - `themeBootScript({ system })`: theme pair to use when nobody has chosen one, following the OS.
 
 ### Changed

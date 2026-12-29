@@ -19,7 +19,7 @@
 - ♿ **Strict Accessibility**: All semantic color pairings pass WCAG 2.2 AA contrast checks. Includes keyboard focus rings, ARIA labels, and focus-trapped dialogs.
 - 🌍 **RTL & Top 20 Locale Ready**: Dedicated logical-property stylesheet (`@swal/ui/rtl.css`) and `<LocaleSwitcher />` component supporting LTR/RTL (`ar`, `ur`) and `swal:localechange` events.
 - 🎬 **Montaje Editorial Theme & T3-Inspired Settings**: Editorial film-desk theme (`@swal/ui/montaje.css`, dark `#111110` and light `#faf9f5` with `Archivo Variable` and chromatic track tokens) and `<SettingsShell />` (2-column settings hub with `/` keyboard search, grouped cards, accessible switches and RTL support).
-- 🎛️ **Studio Theme & Widget Board**: neutral, hairline-based dual theme (`@swal/ui/studio.css`) with six colour tracks, and `<WidgetBoard />`: several switchable views, pointer/touch/keyboard drag, resizing, per-widget options, undo and a layout that reflows to 12, 6 or 2 columns. Companion pieces: `TimelineStrip`, `FocusQueue`, `StatTile`, `StageStrip`, `RowList`, `ColumnChart`, `SegmentBar`.
+- 🎛️ **Studio Theme & Widget Board**: neutral, hairline-based dual theme (`@swal/ui/studio.css`) with six colour tracks, and `<WidgetBoard />`: several switchable views, pointer/touch/keyboard drag, resizing, per-widget options, undo and a layout that reflows to 12, 6 or 2 columns. Companion pieces: `TimelineStrip`, `FocusQueue`, `StatTile`, `StageStrip`, `RowList`, `ColumnChart`, `SegmentBar`, `DecisionRow`, `ExpandList`, `Disclosure`.
 - 🛠️ **TypeScript & Tailwind Support**: Pre-configured token definitions and Tailwind integration maps.
 - 📱 **Cross-Platform Parity**: Official Flutter companion package (`swal_ui`) generated directly from CSS tokens.
 
@@ -140,7 +140,7 @@ import { Button, StatusBadge, Card } from '@swal/ui';
 | `StatusBadge` | `StatusBadge.svelte` | Real-time status badge reflecting node health (`healthy`, `warning`, `error`, `offline`). |
 | `StorageStatus` | `StorageStatus.svelte` | Offline-first quota and persistent storage status monitor. |
 | `Table` | `Table.svelte` | Structured tabular data viewer with responsive columns and sortable headers. |
-| `Tabs` | `Tabs.svelte` | Accessible tabbed navigation interface with keyboard tab-switching. |
+| `Tabs` | `Tabs.svelte` | Accessible tabs: arrow keys, Home/End, optional counters and a linkable `#hash`. |
 | `Terminal` | `Terminal.svelte` | Interactive developer terminal emulator with timestamped logs and command execution. |
 | `ThemeModeSwitch` | `ThemeModeSwitch.svelte` | Toggle switch for selecting light, dark, or system theme mode. |
 | `Toaster` | `Toaster.svelte` | Global toast notification container rendering stacked feedback toasts managed by `@swal/ui/toast`. |
