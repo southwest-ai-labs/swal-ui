@@ -616,8 +616,10 @@
   }
 
   .swal-snooze-btn.active {
-    border-color: var(--swal-accent, #2563eb);
-    background: var(--swal-hover, rgba(128, 128, 128, 0.16));
+    border-color: var(--swal-accent, #f2efe6);
+    background: var(--swal-accent, #f2efe6);
+    color: var(--swal-on-accent, #171612);
+    font-weight: 600;
   }
 
   .swal-settings-badge {
@@ -656,18 +658,19 @@
   }
 
   .swal-switch.on {
-    background: var(--swal-accent, #2563eb);
+    background: var(--swal-accent, #f2efe6);
   }
 
   .swal-switch-thumb {
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: #ffffff;
-    transition: transform 0.15s ease;
+    background: var(--swal-text, #f2efe6);
+    transition: transform 0.15s ease, background 0.15s ease;
   }
 
   .swal-switch.on .swal-switch-thumb {
+    background: var(--swal-on-accent, #171612);
     transform: translateX(20px);
   }
 

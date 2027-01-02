@@ -1,17 +1,23 @@
 /* ============================================================
-   @swal/ui — Tema "Studio"
-   Geometría y neutros de T3 Code (negro real, hairlines al 8 %, controles compactos)
-   con las pistas de color del tema Montaje.
+   @swal/ui — Tema "Studio" (Creative OS · Stitch Obsidian & Paper)
+   Sistema de diseño oficial para StudioCom y apps creativas SWAL.
 
-     <html data-theme="studio">         oscuro
-     <html data-theme="studio-light">   claro
+     <html data-theme="studio">         Obsidian (oscuro, primario)
+     <html data-theme="studio-light">   Paper (claro, contraparte)
 
-   Dos juegos de color por pista, porque hacen trabajos distintos:
-     --studio-N        marca fina (barra, punto, línea). Más de 3:1 sobre la superficie de cada modo.
-     --studio-N-field  campo grande con texto encima; el texto es siempre --studio-field-ink.
-   El orden de las pistas es fijo: se validó por pares contiguos para daltonismo. No reordenar.
+   Arquitectura:
+     1. Superficies tonales sin sombras pesadas (bg -> surface -> surface-elevated)
+        con bordes finos de 1px solid (#262522 en oscuro / #E6E4DD en claro).
+     2. Pistas semánticas NLE (--studio-1..6) con contraste AAA garantizado
+        usando siempre --studio-field-ink (#171612) sobre campos de color.
+     3. Tipografía dual: Archivo (Display/Headlines), Inter (UI/Body),
+        JetBrains Mono (rutas, atajos ⌘K, timecodes, números tabulares).
+     4. Primitivas reutilizables (.studio-*) para shell, sidebar 248px,
+        cabecera editorial, tarjetas, stepper, badges y controles.
    ============================================================ */
+
 :root {
+  /* Pistas NLE — campos de color (emparejar siempre con --studio-field-ink #171612) */
   --studio-1-field: #ffb340;
   --studio-2-field: #2fc7b2;
   --studio-3-field: #9aa4ff;
@@ -19,58 +25,97 @@
   --studio-5-field: #e8d94a;
   --studio-6-field: #63bdf5;
   --studio-field-ink: #171612;
-  --studio-head: #ff5140;
+
+  /* Alias semánticos por pista */
+  --studio-track-publications: #ffb340;
+  --studio-track-shoots: #2fc7b2;
+  --studio-track-tasks: #9aa4ff;
+  --studio-track-agent: #ff8ba0;
+  --studio-track-royalties: #e8d94a;
+  --studio-track-rights: #63bdf5;
+
+  /* Marcas finas (barras, líneas, puntos) */
   --studio-1: #d98a00;
   --studio-2: #12a594;
   --studio-3: #6f78f0;
   --studio-4: #e5546f;
   --studio-5: #a89600;
   --studio-6: #1f94d6;
+
+  /* Playhead / urgencia y foco */
+  --studio-head: #ff5140;
   --studio-focus: #4c8dff;
+
+  /* Geometría, layout y movimiento Creative OS */
+  --studio-sidebar-w: 248px;
+  --studio-main-max: 1160px;
+  --studio-radius-sm: 6px;
+  --studio-radius: 8px;
+  --studio-radius-md: 10px;
+  --studio-radius-lg: 12px;
+  --studio-radius-xl: 16px;
+  --studio-radius-full: 9999px;
   --studio-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --studio-dur-state: 120ms;
+  --studio-dur-enter: 200ms;
 }
 
+/* ── Dark Primary · Obsidian ──────────────────────────────────────────────── */
 [data-theme='studio'] {
   color-scheme: dark;
-  --swal-bg: #050505;
-  --swal-surface: #0d0d0d;
-  --swal-surface-hover: #161616;
-  --swal-surface-active: #1f1f1f;
-  --swal-elevated: #0f0f0f;
-  --swal-surface-elevated: #161616;
-  --swal-overlay: rgba(0, 0, 0, 0.66);
-  --swal-text: #f3f3f2;
-  --swal-text-secondary: #ababa8;
-  --swal-text-muted: #8b8b88;
-  --swal-text-faint: #6d6d6a;
-  --swal-text-inverse: #0a0a0a;
-  --swal-border: rgba(255, 255, 255, 0.085);
-  --swal-border-light: rgba(255, 255, 255, 0.12);
-  --swal-border-strong: rgba(255, 255, 255, 0.2);
-  --swal-hover: rgba(255, 255, 255, 0.055);
-  --swal-accent: #f3f3f2;
+
+  --swal-bg: #0e0e0d;
+  --swal-surface: #161614;
+  --swal-surface-hover: #1b1b18;
+  --swal-surface-active: #262522;
+  --swal-elevated: #1f1f1c;
+  --swal-surface-elevated: #1f1f1c;
+  --swal-overlay: rgba(10, 10, 9, 0.72);
+
+  --swal-text: #f2efe6;
+  --swal-text-secondary: #a8a49b;
+  --swal-text-muted: #76726a;
+  --swal-text-faint: #5e5b54;
+  --swal-text-inverse: #171612;
+
+  --swal-border: #262522;
+  --swal-border-light: #2e2d29;
+  --swal-border-strong: #3a3833;
+  --swal-hover: rgba(242, 239, 230, 0.055);
+
+  --swal-accent: #f2efe6;
   --swal-accent-hover: #ffffff;
-  --swal-accent-muted: rgba(255, 255, 255, 0.09);
-  --swal-on-accent: #0a0a0a;
-  --swal-accent-contrast: #0a0a0a;
+  --swal-accent-muted: rgba(242, 239, 230, 0.09);
+  --swal-on-accent: #171612;
+  --swal-accent-contrast: #171612;
+
+  --studio-head: #ff5140;
   --swal-on-danger: #171612;
   --swal-success: #34d399;
-  --swal-warning: #fbbf24;
-  --swal-danger: #ff7a6d;
-  --swal-info: #6fb1ff;
+  --swal-warning: #ffb340;
+  --swal-danger: #ff5140;
+  --swal-info: #63bdf5;
+
   --swal-success-muted: rgba(52, 211, 153, 0.14);
-  --swal-warning-muted: rgba(251, 191, 36, 0.14);
-  --swal-danger-muted: rgba(255, 122, 109, 0.14);
-  --swal-info-muted: rgba(111, 177, 255, 0.14);
-  --swal-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --swal-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.75);
-  --swal-shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.9);
-  --swal-font: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --swal-warning-muted: rgba(255, 179, 64, 0.14);
+  --swal-danger-muted: rgba(255, 81, 64, 0.14);
+  --swal-info-muted: rgba(99, 189, 245, 0.14);
+
+  /* Elevación tonal sin sombras pesadas en tarjetas; sombra reservada a modales */
+  --swal-shadow-sm: none;
+  --swal-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.72);
+  --swal-shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.88);
+
+  --swal-font-display: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --swal-font: 'Inter', 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --swal-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --swal-radius: 12px;
 }
 
+/* ── Light Counterpart · Paper ────────────────────────────────────────────── */
 [data-theme='studio-light'] {
   color-scheme: light;
+
   --studio-head: #e5301f;
   --studio-1: #c97a00;
   --studio-2: #0f9f8e;
@@ -79,39 +124,241 @@
   --studio-5: #9a8a00;
   --studio-6: #1c8fd1;
   --studio-focus: #1f5fe0;
-  --swal-bg: #fafafa;
+
+  --swal-bg: #faf9f5;
   --swal-surface: #ffffff;
-  --swal-surface-hover: #f4f4f5;
-  --swal-surface-active: #e9e9eb;
-  --swal-elevated: #ffffff;
-  --swal-surface-elevated: #f4f4f5;
-  --swal-overlay: rgba(24, 24, 27, 0.4);
-  --swal-text: #18181b;
-  --swal-text-secondary: #52525b;
-  --swal-text-muted: #6a6a73;
-  --swal-text-faint: #8e8e97;
-  --swal-text-inverse: #ffffff;
-  --swal-border: #e6e6e9;
-  --swal-border-light: #dcdce0;
-  --swal-border-strong: #c3c3c9;
-  --swal-hover: rgba(24, 24, 27, 0.045);
-  --swal-accent: #18181b;
+  --swal-surface-hover: #f3f2ec;
+  --swal-surface-active: #e9e7df;
+  --swal-elevated: #f3f2ec;
+  --swal-surface-elevated: #f3f2ec;
+  --swal-overlay: rgba(23, 22, 18, 0.42);
+
+  --swal-text: #171612;
+  --swal-text-secondary: #57534e;
+  --swal-text-muted: #78716c;
+  --swal-text-faint: #969089;
+  --swal-text-inverse: #faf9f5;
+
+  --swal-border: #e6e4dd;
+  --swal-border-light: #dcd9d0;
+  --swal-border-strong: #c7c3b8;
+  --swal-hover: rgba(23, 22, 18, 0.045);
+
+  --swal-accent: #171612;
   --swal-accent-hover: #000000;
-  --swal-accent-muted: rgba(24, 24, 27, 0.07);
-  --swal-on-accent: #ffffff;
-  --swal-accent-contrast: #ffffff;
+  --swal-accent-muted: rgba(23, 22, 18, 0.07);
+  --swal-on-accent: #faf9f5;
+  --swal-accent-contrast: #faf9f5;
+
   --swal-on-danger: #ffffff;
   --swal-success: #047857;
-  --swal-warning: #a84b06;
-  --swal-danger: #c8271a;
+  --swal-warning: #b45309;
+  --swal-danger: #e5301f;
   --swal-info: #1d4ed8;
+
   --swal-success-muted: rgba(4, 120, 87, 0.1);
-  --swal-warning-muted: rgba(168, 75, 6, 0.1);
-  --swal-danger-muted: rgba(200, 39, 26, 0.09);
+  --swal-warning-muted: rgba(180, 83, 9, 0.1);
+  --swal-danger-muted: rgba(229, 48, 31, 0.09);
   --swal-info-muted: rgba(29, 78, 216, 0.09);
-  --swal-shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
-  --swal-shadow: 0 14px 32px -20px rgba(24, 24, 27, 0.28);
-  --swal-shadow-lg: 0 24px 60px -22px rgba(24, 24, 27, 0.35);
-  --swal-font: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --swal-shadow-sm: none;
+  --swal-shadow: 0 14px 32px -20px rgba(23, 22, 18, 0.24);
+  --swal-shadow-lg: 0 24px 60px -22px rgba(23, 22, 18, 0.34);
+
+  --swal-font-display: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --swal-font: 'Inter', 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --swal-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --swal-radius: 12px;
+}
+
+/* ============================================================
+   Primitivas Creative OS (@swal/ui/studio.css)
+   Reutilizables en StudioCom y cualquier app con data-theme="studio*"
+   ============================================================ */
+
+[data-theme^='studio'] body {
+  font-family: var(--swal-font);
+  font-size: 14px;
+  line-height: 1.43;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme^='studio'] :is(h1, h2) {
+  font-family: var(--swal-font-display);
+}
+
+[data-theme^='studio'] ::selection {
+  background: var(--swal-accent);
+  color: var(--swal-on-accent);
+}
+
+.studio-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cabecera editorial de pantalla (/ruta + Display Archivo + CTA a la derecha) */
+.studio-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block-end: 20px;
+  margin-block-end: 24px;
+  border-block-end: 1px solid var(--swal-border);
+}
+
+.studio-page-header-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.studio-route-tag {
+  font-family: var(--swal-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--swal-text-secondary);
+}
+
+.studio-display-lg {
+  margin: 0;
+  font-family: var(--swal-font-display);
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--swal-text);
+}
+
+.studio-headline-md {
+  margin: 0;
+  font-family: var(--swal-font-display);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--swal-text);
+}
+
+/* Superficies tonales Stitch (sin drop shadow) */
+.studio-card {
+  background: var(--swal-surface);
+  border: 1px solid var(--swal-border);
+  border-radius: var(--studio-radius-lg, 12px);
+  padding: 20px;
+}
+
+.studio-card-inset {
+  background: var(--swal-bg);
+  border: 1px solid var(--swal-border);
+  border-radius: var(--studio-radius, 8px);
+  padding: 16px;
+}
+
+/* Botones Creative OS */
+.studio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding-inline: 16px;
+  padding-block: 8px;
+  border-radius: var(--studio-radius, 8px);
+  font-family: var(--swal-font);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--studio-dur-state) var(--studio-ease),
+    border-color var(--studio-dur-state) var(--studio-ease),
+    opacity var(--studio-dur-state) var(--studio-ease);
+}
+
+.studio-btn-primary {
+  background: var(--swal-accent);
+  color: var(--swal-on-accent);
+  border: 1px solid transparent;
+}
+
+.studio-btn-primary:hover {
+  background: var(--swal-accent-hover);
+  color: var(--swal-on-accent);
+}
+
+.studio-btn-surface {
+  background: var(--swal-surface-elevated);
+  color: var(--swal-text);
+  border: 1px solid var(--swal-border-strong);
+}
+
+.studio-btn-surface:hover {
+  background: var(--swal-surface-active);
+  color: var(--swal-text);
+}
+
+/* Pistas semánticas NLE (chips AAA: tinta #171612 fija) */
+.studio-track-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 8px;
+  padding-block: 2px;
+  border-radius: var(--studio-radius-sm, 6px);
+  font-family: var(--swal-font);
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: var(--studio-field-ink, #171612);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.studio-track-1 { background: var(--studio-1-field); color: var(--studio-field-ink); }
+.studio-track-2 { background: var(--studio-2-field); color: var(--studio-field-ink); }
+.studio-track-3 { background: var(--studio-3-field); color: var(--studio-field-ink); }
+.studio-track-4 { background: var(--studio-4-field); color: var(--studio-field-ink); }
+.studio-track-5 { background: var(--studio-5-field); color: var(--studio-field-ink); }
+.studio-track-6 { background: var(--studio-6-field); color: var(--studio-field-ink); }
+
+.studio-playhead-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 6px;
+  border-radius: var(--studio-radius-full, 9999px);
+  background: var(--studio-head, #ff5140);
+  color: var(--swal-on-danger, #171612);
+  font-family: var(--swal-font);
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .studio-display-lg {
+    font-size: 28px;
+    line-height: 32px;
+    letter-spacing: -0.025em;
+  }
+
+  .studio-btn {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-btn {
+    transition: none;
+  }
 }

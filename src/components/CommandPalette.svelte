@@ -327,9 +327,9 @@
   }
 
   .item.active {
-    background: var(--swal-accent-orange-muted, var(--swal-hover, rgba(128, 128, 128, 0.14)));
+    background: var(--swal-surface-active, var(--swal-hover, rgba(128, 128, 128, 0.14)));
     color: var(--swal-text, inherit);
-    border-inline-start-color: var(--swal-accent-orange, var(--swal-accent, #ff5140));
+    border-inline-start-color: var(--swal-accent, var(--swal-text, currentColor));
   }
 
   .item-main {
