@@ -52,6 +52,8 @@ export declare const BackupPanel: Component;
 export declare const OfflineBanner: Component;
 export declare const InstallPrompt: Component;
 export declare const MagicLinkAuth: Component;
+export declare const BlueprintFrame: Component;
+export declare const LayerSwitchBar: Component;
 
 export * from '../lib/board.js';
 export * from '../lib/command-palette.js';

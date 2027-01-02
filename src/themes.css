@@ -109,6 +109,8 @@
 @import './tokens/theme.css';
 @import './tokens/tikpro.css';
 @import './tokens/antigravity.css';
+@import './tokens/maloca-analytics.css';
+@import './tokens/veeduria.css';
 
 /* ── 2. Modo claro ──────────────────────────────────────────────────────────
    theme.css ya trae [data-theme='light']. Este bloque solo fija el valor por

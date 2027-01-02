@@ -1,0 +1,213 @@
+/* ============================================================================
+   @swal/ui — Tema "Pliego" (Expediente Técnico-Jurídico & Licitaciones B2B)
+   Diseñado para Maloca Analytics y apps de contratación, auditoría y BPM.
+
+   Metáfora visual:
+     - De día ([data-theme="pliego"]): papel algodón de archivo técnico (#F7F5EF),
+       tinta grafito-petróleo (#11181C) y sello esmeralda institucional (#0F6E52).
+     - De noche ([data-theme="pliego-dark"]): sala de licitaciones en pizarra
+       mineral (#0E1214), tinta marfil (#F2EFE8) y esmeralda técnico (#34D399).
+
+   Uso:
+     @import '@swal/ui/pliego.css';
+     <html data-theme="pliego">       <!-- claro -->
+     <html data-theme="pliego-dark">  <!-- oscuro -->
+
+   Todos los pares de texto/estado cumplen WCAG 2.2 AA (>= 4.5:1).
+   ============================================================================ */
+
+:root {
+  --pliego-font-display: 'Archivo Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --pliego-font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --pliego-ease: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+:root[data-theme="pliego"],
+[data-theme="pliego"] {
+  color-scheme: light;
+
+  /* ─── Superficies ─── */
+  --swal-bg: #f7f5ef;
+  --swal-surface: #ffffff;
+  --swal-surface-subtle: #efece3;
+  --swal-surface-card: #ffffff;
+  --swal-surface-hover: #eae6db;
+  --swal-surface-active: #e2ddd0;
+  --swal-elevated: #ffffff;
+  --swal-elevated-850: #f2efe7;
+  --swal-surface-elevated: #ffffff;
+  --swal-overlay: rgba(17, 24, 28, 0.52);
+  --swal-void: #e8e4d8;
+
+  /* ─── Bordes y Radios ─── */
+  --swal-border: rgba(17, 24, 28, 0.13);
+  --swal-border-light: rgba(17, 24, 28, 0.08);
+  --swal-border-strong: rgba(17, 24, 28, 0.28);
+  --swal-hover: rgba(17, 24, 28, 0.045);
+  --swal-radius: 10px;
+  --swal-radius-sm: 6px;
+  --swal-radius-lg: 14px;
+  --swal-radius-xl: 20px;
+
+  /* ─── Texto (WCAG AA/AAA sobre #F7F5EF y #FFFFFF) ─── */
+  --swal-text: #11181c;
+  --swal-text-secondary: #3a464d;
+  --swal-text-muted: #525f66;
+  --swal-text-inverse: #f7f5ef;
+
+  /* ─── Acentos y Estados ─── */
+  --swal-accent: #0f6e52;
+  --swal-accent-hover: #0b5740;
+  --swal-accent-muted: rgba(15, 110, 82, 0.1);
+  --swal-accent-contrast: #ffffff;
+  --swal-on-accent: #ffffff;
+  --swal-accent-orange: #9a4a06;
+  --swal-accent-orange-muted: rgba(154, 74, 6, 0.1);
+
+  --swal-success: #0f6e52;
+  --swal-warning: #9a4a06;
+  --swal-danger: #be123c;
+  --swal-info: #1d4ed8;
+
+  /* ─── Tokens semánticos de dominio Pliego ─── */
+  --pliego-pass: #0f6e52;
+  --pliego-pass-bg: rgba(15, 110, 82, 0.1);
+  --pliego-gap: #9a4a06;
+  --pliego-gap-bg: rgba(154, 74, 6, 0.11);
+  --pliego-source: #1d4ed8;
+  --pliego-source-bg: rgba(29, 78, 216, 0.09);
+  --pliego-block: #be123c;
+  --pliego-block-bg: rgba(190, 18, 60, 0.09);
+  --pliego-rule: rgba(17, 24, 28, 0.075);
+
+  /* ─── Inputs y Tipografía ─── */
+  --swal-input: #ffffff;
+  --swal-ring: #0f6e52;
+  --swal-font: var(--pliego-font-display);
+  --swal-font-mono: var(--pliego-font-mono);
+
+  /* ─── Sombras ─── */
+  --swal-shadow-sm: 0 1px 2px rgba(17, 24, 28, 0.05);
+  --swal-shadow: 0 6px 20px -6px rgba(17, 24, 28, 0.08), 0 1px 3px rgba(17, 24, 28, 0.05);
+  --swal-shadow-lg: 0 18px 42px -14px rgba(17, 24, 28, 0.14);
+}
+
+:root[data-theme="pliego-dark"],
+[data-theme="pliego-dark"] {
+  color-scheme: dark;
+
+  /* ─── Superficies ─── */
+  --swal-bg: #0e1214;
+  --swal-surface: #151b1f;
+  --swal-surface-subtle: #1c242a;
+  --swal-surface-card: #151b1f;
+  --swal-surface-hover: #212b32;
+  --swal-surface-active: #27333b;
+  --swal-elevated: #1a2228;
+  --swal-elevated-850: #202a31;
+  --swal-surface-elevated: #1c242a;
+  --swal-overlay: rgba(5, 8, 10, 0.72);
+  --swal-void: #090c0e;
+
+  /* ─── Bordes y Radios ─── */
+  --swal-border: rgba(242, 239, 232, 0.12);
+  --swal-border-light: rgba(242, 239, 232, 0.07);
+  --swal-border-strong: rgba(242, 239, 232, 0.26);
+  --swal-hover: rgba(242, 239, 232, 0.06);
+  --swal-radius: 10px;
+  --swal-radius-sm: 6px;
+  --swal-radius-lg: 14px;
+  --swal-radius-xl: 20px;
+
+  /* ─── Texto (WCAG AA/AAA sobre #0E1214 y #151B1F) ─── */
+  --swal-text: #f2efe8;
+  --swal-text-secondary: #c4c9cc;
+  --swal-text-muted: #929ca3;
+  --swal-text-inverse: #0e1214;
+
+  /* ─── Acentos y Estados ─── */
+  --swal-accent: #34d399;
+  --swal-accent-hover: #5eead4;
+  --swal-accent-muted: rgba(52, 211, 153, 0.14);
+  --swal-accent-contrast: #072118;
+  --swal-on-accent: #072118;
+  --swal-accent-orange: #fbbf24;
+  --swal-accent-orange-muted: rgba(251, 191, 36, 0.14);
+
+  --swal-success: #34d399;
+  --swal-warning: #fbbf24;
+  --swal-danger: #fb7185;
+  --swal-info: #60a5fa;
+
+  /* ─── Tokens semánticos de dominio Pliego ─── */
+  --pliego-pass: #34d399;
+  --pliego-pass-bg: rgba(52, 211, 153, 0.13);
+  --pliego-gap: #fbbf24;
+  --pliego-gap-bg: rgba(251, 191, 36, 0.13);
+  --pliego-source: #60a5fa;
+  --pliego-source-bg: rgba(96, 165, 250, 0.13);
+  --pliego-block: #fb7185;
+  --pliego-block-bg: rgba(251, 113, 133, 0.13);
+  --pliego-rule: rgba(242, 239, 232, 0.055);
+
+  /* ─── Inputs y Tipografía ─── */
+  --swal-input: #12171b;
+  --swal-ring: #34d399;
+  --swal-font: var(--pliego-font-display);
+  --swal-font-mono: var(--pliego-font-mono);
+
+  /* ─── Sombras ─── */
+  --swal-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --swal-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+  --swal-shadow-lg: 0 24px 52px -16px rgba(0, 0, 0, 0.7);
+}
+
+/* ─── Utilidades de dominio Pliego ─── */
+.pliego-grid-bg {
+  background-color: var(--swal-bg);
+  background-image:
+    linear-gradient(to right, var(--pliego-rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pliego-rule) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.pliego-folio {
+  background: var(--swal-surface);
+  border: 1px solid var(--swal-border);
+  border-radius: var(--swal-radius-lg);
+  box-shadow: var(--swal-shadow);
+}
+
+.pliego-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--swal-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+}
+
+.pliego-seal--pass {
+  color: var(--pliego-pass);
+  background: var(--pliego-pass-bg);
+}
+
+.pliego-seal--gap {
+  color: var(--pliego-gap);
+  background: var(--pliego-gap-bg);
+}
+
+.pliego-seal--source {
+  color: var(--pliego-source);
+  background: var(--pliego-source-bg);
+}
+
+.pliego-seal--block {
+  color: var(--pliego-block);
+  background: var(--pliego-block-bg);
+}

@@ -1,0 +1,325 @@
+/* ============================================================================
+   @swal/ui — Tema "Maloca Analytics" (Editorial Técnico-Ejecutivo B2B)
+   Diseñado para Maloca Analytics y reutilizable por cualquier app de SWAL.
+
+   Metáfora visual:
+     - Claro ([data-theme="maloca-analytics"]): Cotton Paper (#F6F4EE),
+       superficies blancas puras (#FFFFFF), tinta grafito-petróleo (#11181C)
+       y sello esmeralda institucional (#0F6E52).
+     - Oscuro ([data-theme="maloca-analytics-dark"]): Mineral Slate Obsidian
+       (#0C1114), tarjetas pizarra (#141B20), tinta marfil (#F2EFE8) y
+       esmeralda técnico (#34D399).
+
+   Uso en cualquier app SWAL:
+     @import '@swal/ui/themes.css';                <!-- o '@swal/ui/maloca-analytics.css' -->
+     <html data-theme="maloca-analytics">          <!-- claro -->
+     <html data-theme="maloca-analytics-dark">     <!-- oscuro -->
+
+   Todos los pares texto/fondo cumplen WCAG 2.2 AA (>= 4.5:1).
+   ============================================================================ */
+
+:root {
+  --maloca-font-headline: 'Archivo', 'Archivo Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --maloca-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --maloca-font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ─── Curvas y duraciones propias de Maloca Analytics ─── */
+  --maloca-ease: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --maloca-ease-scan: cubic-bezier(0.4, 0, 0.2, 1);
+  --maloca-duration-fast: 120ms;
+  --maloca-duration-base: 220ms;
+  --maloca-duration-seal: 260ms;
+  --maloca-duration-scan: 1600ms;
+}
+
+:root[data-theme="maloca-analytics"],
+[data-theme="maloca-analytics"] {
+  color-scheme: light;
+
+  /* ─── Superficies SWAL (Contrato) ─── */
+  --swal-bg: #f6f4ee;
+  --swal-surface: #ffffff;
+  --swal-surface-subtle: #ece8de;
+  --swal-surface-card: #ffffff;
+  --swal-surface-hover: #e4dfd4;
+  --swal-surface-active: #dcd6c9;
+  --swal-elevated: #ffffff;
+  --swal-elevated-850: #f0ece2;
+  --swal-surface-elevated: #ffffff;
+  --swal-overlay: rgba(17, 24, 28, 0.52);
+  --swal-void: #e6e1d5;
+
+  /* ─── Bordes y Radios ─── */
+  --swal-border: #d5d0c5;
+  --swal-border-light: #e4dfd4;
+  --swal-border-strong: #b9b2a4;
+  --swal-hover: rgba(17, 24, 28, 0.045);
+  --swal-radius: 10px;
+  --swal-radius-sm: 6px;
+  --swal-radius-lg: 14px;
+  --swal-radius-xl: 20px;
+
+  /* ─── Texto (WCAG 2.2 AA/AAA sobre #F6F4EE y #FFFFFF) ─── */
+  --swal-text: #11181c;
+  --swal-text-secondary: #4a555c;
+  --swal-text-muted: #5a666e;
+  --swal-text-inverse: #f6f4ee;
+
+  /* ─── Acentos y Estados ─── */
+  --swal-accent: #0f6e52;
+  --swal-accent-hover: #0b5740;
+  --swal-accent-muted: rgba(15, 110, 82, 0.1);
+  --swal-accent-contrast: #ffffff;
+  --swal-on-accent: #ffffff;
+  --swal-accent-orange: #b45309;
+  --swal-accent-orange-muted: rgba(180, 83, 9, 0.1);
+
+  --swal-success: #0f6e52;
+  --swal-success-soft: #e2f2ec;
+  --swal-warning: #b45309;
+  --swal-danger: #be123c;
+  --swal-danger-soft: #ffe4e6;
+  --swal-info: #1d4ed8;
+
+  /* ─── Inputs y Tipografía ─── */
+  --swal-input: #ffffff;
+  --swal-ring: #0f6e52;
+  --swal-font: var(--maloca-font-body);
+  --swal-font-headline: var(--maloca-font-headline);
+  --swal-font-mono: var(--maloca-font-mono);
+
+  /* ─── Sombras ─── */
+  --swal-shadow-sm: 0 1px 2px rgba(17, 24, 28, 0.05);
+  --swal-shadow: 0 6px 20px -6px rgba(17, 24, 28, 0.08), 0 1px 3px rgba(17, 24, 28, 0.05);
+  --swal-shadow-lg: 0 18px 42px -14px rgba(17, 24, 28, 0.14);
+
+  /* ─── Paleta extendida Maloca Analytics (--maloca-* y alias --m-*) ─── */
+  --maloca-bg: #f6f4ee;
+  --maloca-on-bg: #11181c;
+  --maloca-surface: #ffffff;
+  --maloca-on-surface: #11181c;
+  --maloca-surface-container: #ece8de;
+  --maloca-on-surface-variant: #4a555c;
+  --maloca-outline: #d5d0c5;
+  --maloca-outline-variant: #e4dfd4;
+  --maloca-rule: rgba(17, 24, 28, 0.075);
+
+  --maloca-primary: #0f6e52;
+  --maloca-on-primary: #ffffff;
+  --maloca-primary-container: #e2f2ec;
+  --maloca-on-primary-container: #084735;
+
+  --maloca-warning: #b45309;
+  --maloca-on-warning: #ffffff;
+  --maloca-warning-container: #fef3c7;
+  --maloca-on-warning-container: #78350f;
+
+  --maloca-error: #be123c;
+  --maloca-on-error: #ffffff;
+  --maloca-error-container: #ffe4e6;
+  --maloca-on-error-container: #881337;
+
+  --maloca-info: #1d4ed8;
+  --maloca-on-info: #ffffff;
+  --maloca-info-container: #dbeafe;
+  --maloca-on-info-container: #1e3a8a;
+
+  /* Alias cortos usados por vistas Maloca */
+  --m-bg: var(--maloca-bg);
+  --m-on-bg: var(--maloca-on-bg);
+  --m-surface: var(--maloca-surface);
+  --m-on-surface: var(--maloca-on-surface);
+  --m-surface-container: var(--maloca-surface-container);
+  --m-on-surface-variant: var(--maloca-on-surface-variant);
+  --m-outline: var(--maloca-outline);
+  --m-outline-variant: var(--maloca-outline-variant);
+  --m-primary: var(--maloca-primary);
+  --m-on-primary: var(--maloca-on-primary);
+  --m-primary-container: var(--maloca-primary-container);
+  --m-on-primary-container: var(--maloca-on-primary-container);
+  --m-warning: var(--maloca-warning);
+  --m-on-warning: var(--maloca-on-warning);
+  --m-warning-container: var(--maloca-warning-container);
+  --m-on-warning-container: var(--maloca-on-warning-container);
+  --m-error: var(--maloca-error);
+  --m-on-error: var(--maloca-on-error);
+  --m-error-container: var(--maloca-error-container);
+  --m-on-error-container: var(--maloca-on-error-container);
+  --m-info: var(--maloca-info);
+  --m-on-info: var(--maloca-on-info);
+  --m-info-container: var(--maloca-info-container);
+  --m-on-info-container: var(--maloca-on-info-container);
+}
+
+:root[data-theme="maloca-analytics-dark"],
+[data-theme="maloca-analytics-dark"] {
+  color-scheme: dark;
+
+  /* ─── Superficies SWAL (Contrato) ─── */
+  --swal-bg: #0c1114;
+  --swal-surface: #141b20;
+  --swal-surface-subtle: #1b242b;
+  --swal-surface-card: #141b20;
+  --swal-surface-hover: #212c34;
+  --swal-surface-active: #27343e;
+  --swal-elevated: #182128;
+  --swal-elevated-850: #1f2a32;
+  --swal-surface-elevated: #1b242b;
+  --swal-overlay: rgba(5, 8, 10, 0.72);
+  --swal-void: #080b0d;
+
+  /* ─── Bordes y Radios ─── */
+  --swal-border: #26323b;
+  --swal-border-light: #1e2830;
+  --swal-border-strong: #364552;
+  --swal-hover: rgba(242, 239, 232, 0.06);
+  --swal-radius: 10px;
+  --swal-radius-sm: 6px;
+  --swal-radius-lg: 14px;
+  --swal-radius-xl: 20px;
+
+  /* ─── Texto (WCAG 2.2 AA/AAA sobre #0C1114 y #141B20) ─── */
+  --swal-text: #f2efe8;
+  --swal-text-secondary: #a3b1b8;
+  --swal-text-muted: #8898a1;
+  --swal-text-inverse: #0c1114;
+
+  /* ─── Acentos y Estados ─── */
+  --swal-accent: #34d399;
+  --swal-accent-hover: #5eead4;
+  --swal-accent-muted: rgba(52, 211, 153, 0.14);
+  --swal-accent-contrast: #052e20;
+  --swal-on-accent: #052e20;
+  --swal-accent-orange: #fbbf24;
+  --swal-accent-orange-muted: rgba(251, 191, 36, 0.14);
+
+  --swal-success: #34d399;
+  --swal-success-soft: #0b3b2d;
+  --swal-warning: #fbbf24;
+  --swal-danger: #fb7185;
+  --swal-danger-soft: #4c0519;
+  --swal-info: #60a5fa;
+
+  /* ─── Inputs y Tipografía ─── */
+  --swal-input: #11171b;
+  --swal-ring: #34d399;
+  --swal-font: var(--maloca-font-body);
+  --swal-font-headline: var(--maloca-font-headline);
+  --swal-font-mono: var(--maloca-font-mono);
+
+  /* ─── Sombras ─── */
+  --swal-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --swal-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+  --swal-shadow-lg: 0 24px 52px -16px rgba(0, 0, 0, 0.7);
+
+  /* ─── Paleta extendida Maloca Analytics (--maloca-* y alias --m-*) ─── */
+  --maloca-bg: #0c1114;
+  --maloca-on-bg: #f2efe8;
+  --maloca-surface: #141b20;
+  --maloca-on-surface: #f2efe8;
+  --maloca-surface-container: #1b242b;
+  --maloca-on-surface-variant: #a3b1b8;
+  --maloca-outline: #26323b;
+  --maloca-outline-variant: #1e2830;
+  --maloca-rule: rgba(242, 239, 232, 0.055);
+
+  --maloca-primary: #34d399;
+  --maloca-on-primary: #052e20;
+  --maloca-primary-container: #0b3b2d;
+  --maloca-on-primary-container: #a7f3d0;
+
+  --maloca-warning: #fbbf24;
+  --maloca-on-warning: #291a00;
+  --maloca-warning-container: #3b2806;
+  --maloca-on-warning-container: #fde68a;
+
+  --maloca-error: #fb7185;
+  --maloca-on-error: #380412;
+  --maloca-error-container: #4c0519;
+  --maloca-on-error-container: #fecdd3;
+
+  --maloca-info: #60a5fa;
+  --maloca-on-info: #0b1e45;
+  --maloca-info-container: #172554;
+  --maloca-on-info-container: #bfdbfe;
+
+  /* Alias cortos usados por vistas Maloca */
+  --m-bg: var(--maloca-bg);
+  --m-on-bg: var(--maloca-on-bg);
+  --m-surface: var(--maloca-surface);
+  --m-on-surface: var(--maloca-on-surface);
+  --m-surface-container: var(--maloca-surface-container);
+  --m-on-surface-variant: var(--maloca-on-surface-variant);
+  --m-outline: var(--maloca-outline);
+  --m-outline-variant: var(--maloca-outline-variant);
+  --m-primary: var(--maloca-primary);
+  --m-on-primary: var(--maloca-on-primary);
+  --m-primary-container: var(--maloca-primary-container);
+  --m-on-primary-container: var(--maloca-on-primary-container);
+  --m-warning: var(--maloca-warning);
+  --m-on-warning: var(--maloca-on-warning);
+  --m-warning-container: var(--maloca-warning-container);
+  --m-on-warning-container: var(--maloca-on-warning-container);
+  --m-error: var(--maloca-error);
+  --m-on-error: var(--maloca-on-error);
+  --m-error-container: var(--maloca-error-container);
+  --m-on-error-container: var(--maloca-on-error-container);
+  --m-info: var(--maloca-info);
+  --m-on-info: var(--maloca-on-info);
+  --m-info-container: var(--maloca-info-container);
+  --m-on-info-container: var(--maloca-on-info-container);
+}
+
+/* ─── Utilidades y Animaciones propias de Maloca Analytics ─── */
+.maloca-grid-bg,
+.pliego-grid-bg {
+  background-color: var(--swal-bg);
+  background-image:
+    linear-gradient(to right, var(--maloca-rule, rgba(17, 24, 28, 0.075)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--maloca-rule, rgba(17, 24, 28, 0.075)) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes malocaScanBeam {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0.15;
+  }
+}
+
+.maloca-scan-beam,
+.pliego-scan-beam {
+  animation: malocaScanBeam var(--maloca-duration-scan) var(--maloca-ease-scan) infinite;
+}
+
+@keyframes malocaSealPop {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.maloca-seal-anim,
+.governance-seal-anim {
+  animation: malocaSealPop var(--maloca-duration-seal) var(--maloca-ease) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maloca-scan-beam,
+  .pliego-scan-beam,
+  .maloca-seal-anim,
+  .governance-seal-anim {
+    animation: none !important;
+  }
+}

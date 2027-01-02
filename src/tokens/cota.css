@@ -1,0 +1,228 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   @swal/ui — Tema "COTA" (Arquitectura, Ingeniería MEP & Red Inmobiliaria P2P)
+
+   Inspirado en mesas de dibujo técnico, papel vegetal caliza, tinta china,
+   cobre arquitectónico y planos cianotipo con capas de rayos X (MEP).
+
+     <html data-theme="cota">         oscuro (Pizarra Nocturna)
+     <html data-theme="cota-light">   claro  (Papel Vegetal / Caliza)
+
+   Contrato WCAG 2.2 AA verificado por pares:
+     Oscuro (#0B0E13):
+       --swal-text (#F3F1EC)           17.5:1
+       --swal-text-secondary (#B8C0CC) 10.4:1
+       --swal-text-muted (#8B95A6)      6.3:1
+       --swal-accent-contrast (#120D0A) sobre --swal-accent (#E87143) -> 6.7:1
+     Claro (#F6F4EF):
+       --swal-text (#16181D)           16.8:1
+       --swal-text-secondary (#3E434E)  9.1:1
+       --swal-text-muted (#59606E)      5.8:1
+       --swal-accent-contrast (#FFFFFF) sobre --swal-accent (#B84A27) -> 5.2:1
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --cota-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cota-grid-size: 24px;
+}
+
+/* ─── OSCURO: Pizarra Nocturna + Cobre Arquitectónico ─── */
+[data-theme='cota'] {
+  color-scheme: dark;
+  --swal-bg: #0b0e13;
+  --swal-surface: #121720;
+  --swal-surface-hover: #1a212e;
+  --swal-surface-active: #222b3b;
+  --swal-elevated: #151c27;
+  --swal-surface-elevated: #1b2331;
+  --swal-overlay: rgba(5, 8, 13, 0.74);
+
+  --swal-text: #f3f1ec;
+  --swal-text-secondary: #b8c0cc;
+  --swal-text-muted: #8b95a6;
+  --swal-text-faint: #647082;
+  --swal-text-inverse: #0b0e13;
+
+  --swal-border: rgba(218, 224, 236, 0.12);
+  --swal-border-light: rgba(218, 224, 236, 0.18);
+  --swal-border-strong: rgba(218, 224, 236, 0.28);
+  --swal-hover: rgba(243, 241, 236, 0.055);
+
+  --swal-accent: #e87143;
+  --swal-accent-hover: #f2885e;
+  --swal-accent-muted: rgba(232, 113, 67, 0.16);
+  --swal-on-accent: #120d0a;
+  --swal-accent-contrast: #120d0a;
+  --swal-on-danger: #120d0a;
+
+  --swal-success: #34d399;
+  --swal-warning: #fbbf24;
+  --swal-danger: #fb7185;
+  --swal-info: #60a5fa;
+  --swal-success-muted: rgba(52, 211, 153, 0.14);
+  --swal-warning-muted: rgba(251, 191, 36, 0.14);
+  --swal-danger-muted: rgba(251, 113, 133, 0.14);
+  --swal-info-muted: rgba(96, 165, 250, 0.14);
+
+  --swal-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --swal-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.78);
+  --swal-shadow-lg: 0 28px 68px -22px rgba(0, 0, 0, 0.9);
+
+  --swal-font: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --swal-font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+  --swal-radius: 10px;
+
+  /* Canales MEP X-Ray y retícula técnica */
+  --cota-grid-line: rgba(148, 163, 184, 0.08);
+  --cota-grid-major: rgba(148, 163, 184, 0.16);
+  --cota-blueprint: #60a5fa;
+  --cota-mep-struct: #94a3b8;
+  --cota-mep-water: #38bdf8;
+  --cota-mep-elec: #fbbf24;
+  --cota-mep-gas: #34d399;
+  --cota-mep-drain: #a78bfa;
+}
+
+/* ─── CLARO: Papel Vegetal / Caliza + Terracota ─── */
+[data-theme='cota-light'] {
+  color-scheme: light;
+  --swal-bg: #f6f4ef;
+  --swal-surface: #ffffff;
+  --swal-surface-hover: #efece4;
+  --swal-surface-active: #e5e0d5;
+  --swal-elevated: #ffffff;
+  --swal-surface-elevated: #f1eee7;
+  --swal-overlay: rgba(22, 24, 29, 0.42);
+
+  --swal-text: #16181d;
+  --swal-text-secondary: #3e434e;
+  --swal-text-muted: #59606e;
+  --swal-text-faint: #7b8291;
+  --swal-text-inverse: #ffffff;
+
+  --swal-border: #dcd8ce;
+  --swal-border-light: #e6e2d9;
+  --swal-border-strong: #c2bdb0;
+  --swal-hover: rgba(22, 24, 29, 0.045);
+
+  --swal-accent: #b84a27;
+  --swal-accent-hover: #9b3b1d;
+  --swal-accent-muted: rgba(184, 74, 39, 0.11);
+  --swal-on-accent: #ffffff;
+  --swal-accent-contrast: #ffffff;
+  --swal-on-danger: #ffffff;
+
+  --swal-success: #0e6f52;
+  --swal-warning: #9a4d06;
+  --swal-danger: #b91c1c;
+  --swal-info: #1d4ed8;
+  --swal-success-muted: rgba(14, 111, 82, 0.1);
+  --swal-warning-muted: rgba(154, 77, 6, 0.1);
+  --swal-danger-muted: rgba(185, 28, 28, 0.1);
+  --swal-info-muted: rgba(29, 78, 216, 0.1);
+
+  --swal-shadow-sm: 0 1px 2px rgba(22, 24, 29, 0.06);
+  --swal-shadow: 0 16px 34px -20px rgba(22, 24, 29, 0.22);
+  --swal-shadow-lg: 0 28px 60px -24px rgba(22, 24, 29, 0.28);
+
+  --swal-font: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --swal-font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+  --swal-radius: 10px;
+
+  /* Canales MEP X-Ray y retícula técnica */
+  --cota-grid-line: rgba(22, 24, 29, 0.045);
+  --cota-grid-major: rgba(22, 24, 29, 0.1);
+  --cota-blueprint: #1d4ed8;
+  --cota-mep-struct: #475569;
+  --cota-mep-water: #0284c7;
+  --cota-mep-elec: #b45309;
+  --cota-mep-gas: #059669;
+  --cota-mep-drain: #6d28d9;
+}
+
+/* ─── Utilidades y animaciones propias del tema COTA ─── */
+.cota-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--cota-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cota-grid-line) 1px, transparent 1px),
+    linear-gradient(to right, var(--cota-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cota-grid-major) 1px, transparent 1px);
+  background-size:
+    var(--cota-grid-size) var(--cota-grid-size),
+    var(--cota-grid-size) var(--cota-grid-size),
+    calc(var(--cota-grid-size) * 4) calc(var(--cota-grid-size) * 4),
+    calc(var(--cota-grid-size) * 4) calc(var(--cota-grid-size) * 4);
+}
+
+@keyframes cota-draft-line {
+  from {
+    stroke-dashoffset: 320;
+    opacity: 0.25;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes cota-xray-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+@keyframes cota-pulse-node {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--swal-accent) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--swal-accent) 0%, transparent);
+  }
+}
+
+@keyframes cota-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cota-draft-stroke {
+  stroke-dasharray: 320;
+  animation: cota-draft-line 1.1s var(--cota-ease) both;
+}
+
+.cota-xray-beam {
+  animation: cota-xray-scan 3.4s var(--cota-ease) infinite;
+}
+
+.cota-node-live {
+  animation: cota-pulse-node 2.4s ease-in-out infinite;
+}
+
+.cota-rise {
+  animation: cota-rise 0.65s var(--cota-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cota-draft-stroke,
+  .cota-xray-beam,
+  .cota-node-live,
+  .cota-rise {
+    animation: none;
+  }
+}

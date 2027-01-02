@@ -46,6 +46,10 @@ export { default as StageStrip } from './StageStrip.svelte';
 export { default as RowList } from './RowList.svelte';
 export { default as ColumnChart } from './ColumnChart.svelte';
 export { default as SegmentBar } from './SegmentBar.svelte';
+
+// Arquitectura, planos MEP y gemelo digital (tema COTA)
+export { default as BlueprintFrame } from './BlueprintFrame.svelte';
+export { default as LayerSwitchBar } from './LayerSwitchBar.svelte';
 export {
   BOARD_COLUMNS,
   BOARD_HEIGHTS,

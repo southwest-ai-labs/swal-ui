@@ -30,6 +30,8 @@ extrajo del dashboard de synapse-trading el 2026-07-30 y llega a npm como
   for apps that count things. White sheet by day, carbon paper by night. Bundles Sofia Sans (OFL), so it works offline.
 - **Inventory pieces** (`@swal/ui/inventory.css`): `.swal-stock-label`, `.swal-ledger` and `.swal-sheet` for any
   framework, plus `<StockLabel />` and `<StockLedger />` for Svelte.
+- **COTA theme & architectural primitives** (`@swal/ui/cota.css`): `data-theme="cota"` (light) and `cota-dark`
+  (blueprint technical palette), plus `<BlueprintFrame />` and `<LayerSwitchBar />` exported from `@swal/ui`.
 - **Scroll motion** (`@swal/ui/scroll.css`): CSS-only `rise`, `print`, `fan`, `drift` and `progress` classes.
 - `themeBootScript({ system })`: theme pair to use when nobody has chosen one, following the OS.
 

@@ -11,7 +11,12 @@ export default defineConfig({
       {
         extends: true,
         resolve: { conditions: ['browser'] },
-        test: { name: 'dom', include: ['tests/**/*.dom.test.js'], environment: 'jsdom' },
+        test: {
+          name: 'dom',
+          include: ['tests/**/*.dom.test.js'],
+          environment: 'jsdom',
+          setupFiles: ['./tests/setup-dom.js'],
+        },
       },
     ],
   },

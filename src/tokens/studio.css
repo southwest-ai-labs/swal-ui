@@ -74,7 +74,7 @@
 
   --swal-text: #f2efe6;
   --swal-text-secondary: #a8a49b;
-  --swal-text-muted: #76726a;
+  --swal-text-muted: #87837a;
   --swal-text-faint: #5e5b54;
   --swal-text-inverse: #171612;
 
@@ -153,7 +153,7 @@
   --swal-on-danger: #ffffff;
   --swal-success: #047857;
   --swal-warning: #b45309;
-  --swal-danger: #e5301f;
+  --swal-danger: #d62818;
   --swal-info: #1d4ed8;
 
   --swal-success-muted: rgba(4, 120, 87, 0.1);
@@ -357,8 +357,90 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .studio-btn {
-    transition: none;
+/* Sistema de movimiento NLE (física táctil de consola / mesa de edición) */
+:root {
+  --studio-ease-nle: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --studio-dur-micro: 110ms;
+  --studio-dur-panel: 170ms;
+}
+
+@keyframes studioNleEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.994);
   }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes studioModalPop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.976);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes studioPulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+.studio-nle-enter {
+  animation: studioNleEnter var(--studio-dur-panel) var(--studio-ease-nle) both;
+}
+
+.studio-nle-modal {
+  animation: studioModalPop var(--studio-dur-panel) var(--studio-ease-nle) both;
+}
+
+.studio-nle-press {
+  transition:
+    transform var(--studio-dur-micro) var(--studio-ease-nle),
+    background-color var(--studio-dur-state) var(--studio-ease),
+    border-color var(--studio-dur-state) var(--studio-ease);
+}
+
+.studio-nle-press:active {
+  transform: scale(0.985);
+}
+
+.studio-btn:active {
+  transform: scale(0.985);
+}
+
+.studio-playhead-dot {
+  animation: studioPulseDot 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-btn,
+  .studio-nle-press,
+  .studio-nle-enter,
+  .studio-nle-modal,
+  .studio-playhead-dot {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+:root[data-studio-motion='reduced'] *,
+:root[data-studio-motion='reduced'] *::before,
+:root[data-studio-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

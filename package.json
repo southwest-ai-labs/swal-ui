@@ -64,6 +64,10 @@
       "types": "./src/lib/contrast.d.ts",
       "default": "./src/lib/contrast.js"
     },
+    "./cota.css": {
+      "types": "./src/tokens/css.d.ts",
+      "default": "./src/tokens/cota.css"
+    },
     "./fonts.css": {
       "types": "./src/tokens/css.d.ts",
       "default": "./src/tokens/fonts.css"
@@ -80,6 +84,10 @@
       "types": "./src/lib/keybindings.d.ts",
       "default": "./src/lib/keybindings.js"
     },
+    "./maloca-analytics.css": {
+      "types": "./src/tokens/css.d.ts",
+      "default": "./src/tokens/maloca-analytics.css"
+    },
     "./montaje.css": {
       "types": "./src/tokens/css.d.ts",
       "default": "./src/tokens/montaje.css"
@@ -91,6 +99,10 @@
     "./nav": {
       "types": "./src/lib/nav.d.ts",
       "default": "./src/lib/nav.js"
+    },
+    "./pliego.css": {
+      "types": "./src/tokens/css.d.ts",
+      "default": "./src/tokens/pliego.css"
     },
     "./prefs": {
       "types": "./src/lib/prefs/index.d.ts",
@@ -107,6 +119,10 @@
     "./storage": {
       "types": "./src/lib/storage.d.ts",
       "default": "./src/lib/storage.js"
+    },
+    "./studio-sound": {
+      "types": "./src/lib/studioSound.d.ts",
+      "default": "./src/lib/studioSound.js"
     },
     "./studio.css": {
       "types": "./src/tokens/css.d.ts",
@@ -160,13 +176,25 @@
       "types": "./src/tokens/css.d.ts",
       "default": "./src/tokens/fonts.css"
     },
+    "./tokens/maloca-analytics.css": {
+      "types": "./src/tokens/css.d.ts",
+      "default": "./src/tokens/maloca-analytics.css"
+    },
     "./tokens/taller.css": {
       "types": "./src/tokens/css.d.ts",
       "default": "./src/tokens/taller.css"
     },
+    "./tokens/veeduria.css": {
+      "types": "./src/tokens/css.d.ts",
+      "default": "./src/tokens/veeduria.css"
+    },
     "./ui.css": {
       "types": "./src/tokens/css.d.ts",
       "default": "./dist/ui.css"
+    },
+    "./veeduria.css": {
+      "types": "./src/tokens/css.d.ts",
+      "default": "./src/tokens/veeduria.css"
     }
   },
   "files": [

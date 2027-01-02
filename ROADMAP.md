@@ -38,7 +38,7 @@ As of version `0.2.0`, the library exhibits the following measured metrics:
   - `apps/maloca-analytics` (telemetry and node monitoring)
   - `apps/pisastyle` (generative AUI components and dynamic style inspection)
   - `apps/swal-training` (offline PWA fitness logger with custom shell and toast notifications)
-  - `apps/content-studio` & `apps/nido` (scaffold and template consumption)
+  - `apps/studiocom` & `apps/nido` (scaffold and template consumption)
 
 ---
 

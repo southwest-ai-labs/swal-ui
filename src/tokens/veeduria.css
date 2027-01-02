@@ -1,0 +1,294 @@
+/* ============================================================================
+   @swal/ui — Tema "VeedurIA" (Civic Telemetry · Observatorio de Datos Abiertos)
+   Diseñado para VeedurIA (AGPL-3.0, 100% Free / OpenCore) y reutilizable por
+   cualquier app del ecosistema SWAL.
+
+   Alineado con apps/veeduria/frontend/src/styles/civic-telemetry.css:
+     - Claro ([data-theme="veeduria"]): Papel de Archivo (#F8FAFC), tarjetas
+       blancas (#FFFFFF), tinta azul abisal (#0F172A), cobalto cívico (#1D4ED8),
+       teal verificado (#006A61) y ámbar territorial (#B45309).
+     - Oscuro ([data-theme="veeduria-dark"]): Cartografía Abisal (#070D19),
+       paneles pizarra (#0F172A), texto tiza (#F1F5F9), azul cielo (#38BDF8),
+       oro telemetría (#FACC15), teal (#2DD4BF) y coral forense (#FB7185).
+
+   Uso en cualquier app SWAL:
+     @import '@swal/ui/themes.css';      <!-- o '@swal/ui/veeduria.css' -->
+     <html data-theme="veeduria">        <!-- claro -->
+     <html data-theme="veeduria-dark">   <!-- oscuro -->
+
+   Todos los pares texto/fondo cumplen WCAG 2.2 AA (>= 4.5:1).
+   ============================================================================ */
+
+:root {
+  --veeduria-font-headline: 'Space Grotesk', 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --veeduria-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --veeduria-font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ─── Curvas y duraciones propias de VeedurIA ─── */
+  --veeduria-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --veeduria-ease-draw: cubic-bezier(0.16, 1, 0.3, 1);
+  --veeduria-duration-fast: 140ms;
+  --veeduria-duration-base: 260ms;
+  --veeduria-duration-draw: 720ms;
+  --veeduria-duration-pulse: 2200ms;
+}
+
+:root[data-theme="veeduria"],
+[data-theme="veeduria"] {
+  color-scheme: light;
+
+  /* ─── Superficies SWAL (Contrato) ─── */
+  --swal-bg: #f8fafc;
+  --swal-surface: #ffffff;
+  --swal-surface-subtle: #eff4f9;
+  --swal-surface-card: #ffffff;
+  --swal-surface-hover: #e2e8f0;
+  --swal-surface-active: #d5dfec;
+  --swal-elevated: #ffffff;
+  --swal-elevated-850: #eff4f9;
+  --swal-surface-elevated: #ffffff;
+  --swal-overlay: rgba(15, 23, 42, 0.54);
+  --swal-void: #e2e8f0;
+
+  /* ─── Bordes y Radios ─── */
+  --swal-border: #cbd5e1;
+  --swal-border-light: #e2e8f0;
+  --swal-border-strong: #565e74;
+  --swal-hover: rgba(15, 23, 42, 0.045);
+  --swal-radius: 12px;
+  --swal-radius-sm: 6px;
+  --swal-radius-lg: 16px;
+  --swal-radius-xl: 22px;
+
+  /* ─── Texto (WCAG 2.2 AA/AAA sobre #F8FAFC y #FFFFFF) ─── */
+  --swal-text: #0f172a;
+  --swal-text-secondary: #3f465c;
+  --swal-text-muted: #565e74;
+  --swal-text-inverse: #f8fafc;
+
+  /* ─── Acentos y Estados (WCAG 2.2 AA >= 4.5:1) ─── */
+  --swal-accent: #1d4ed8;
+  --swal-accent-hover: #1e40af;
+  --swal-accent-muted: rgba(29, 78, 216, 0.1);
+  --swal-accent-contrast: #ffffff;
+  --swal-on-accent: #ffffff;
+  --swal-accent-orange: #b45309;
+  --swal-accent-orange-muted: rgba(180, 83, 9, 0.12);
+
+  --swal-success: #006a61;
+  --swal-success-soft: #b3fff3;
+  --swal-warning: #b45309;
+  --swal-danger: #be123c;
+  --swal-danger-soft: #ffedec;
+  --swal-info: #1d4ed8;
+
+  /* ─── Inputs y Tipografía ─── */
+  --swal-input: #ffffff;
+  --swal-ring: #1d4ed8;
+  --swal-font: var(--veeduria-font-body);
+  --swal-font-headline: var(--veeduria-font-headline);
+  --swal-font-mono: var(--veeduria-font-mono);
+
+  /* ─── Sombras ─── */
+  --swal-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --swal-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --swal-shadow-lg: 0 20px 44px -14px rgba(15, 23, 42, 0.14);
+
+  /* ─── Paleta extendida Civic Telemetry (--veeduria-*) ─── */
+  --veeduria-surface: #f8fafc;
+  --veeduria-surface-lowest: #ffffff;
+  --veeduria-surface-container: #eff4f9;
+  --veeduria-surface-high: #e2e8f0;
+  --veeduria-on-surface: #0f172a;
+  --veeduria-on-surface-variant: #3f465c;
+  --veeduria-outline: #565e74;
+  --veeduria-outline-variant: #cbd5e1;
+
+  --veeduria-primary: #1d4ed8;
+  --veeduria-on-primary: #ffffff;
+  --veeduria-primary-container: #dce1ff;
+  --veeduria-on-primary-container: #001551;
+
+  --veeduria-secondary: #b45309;
+  --veeduria-gold: #ca8a04;
+  --veeduria-on-secondary: #ffffff;
+  --veeduria-secondary-container: #fff0ca;
+  --veeduria-on-secondary-container: #331200;
+
+  --veeduria-tertiary: #006a61;
+  --veeduria-verified-teal: #0d9488;
+  --veeduria-on-tertiary: #ffffff;
+  --veeduria-tertiary-container: #b3fff3;
+  --veeduria-on-tertiary-container: #00201d;
+
+  --veeduria-error: #be123c;
+  --veeduria-error-vivid: #e11d48;
+  --veeduria-on-error: #ffffff;
+  --veeduria-error-container: #ffedec;
+  --veeduria-on-error-container: #68001a;
+
+  --veeduria-grid-line: rgba(15, 23, 42, 0.06);
+  --glass-bg: rgba(248, 250, 252, 0.86);
+}
+
+:root[data-theme="veeduria-dark"],
+[data-theme="veeduria-dark"] {
+  color-scheme: dark;
+
+  /* ─── Superficies SWAL (Contrato) ─── */
+  --swal-bg: #070d19;
+  --swal-surface: #0f172a;
+  --swal-surface-subtle: #1e293b;
+  --swal-surface-card: #0f172a;
+  --swal-surface-hover: #1e293b;
+  --swal-surface-active: #28354c;
+  --swal-elevated: #0f172a;
+  --swal-elevated-850: #131e35;
+  --swal-surface-elevated: #1e293b;
+  --swal-overlay: rgba(4, 8, 16, 0.76);
+  --swal-void: #040811;
+
+  /* ─── Bordes y Radios ─── */
+  --swal-border: #283044;
+  --swal-border-light: #1a2336;
+  --swal-border-strong: #8990a8;
+  --swal-hover: rgba(241, 245, 249, 0.06);
+  --swal-radius: 12px;
+  --swal-radius-sm: 6px;
+  --swal-radius-lg: 16px;
+  --swal-radius-xl: 22px;
+
+  /* ─── Texto (WCAG 2.2 AA/AAA sobre #070D19 y #0F172A) ─── */
+  --swal-text: #f1f5f9;
+  --swal-text-secondary: #bec6e0;
+  --swal-text-muted: #8990a8;
+  --swal-text-inverse: #070d19;
+
+  /* ─── Acentos y Estados (WCAG 2.2 AA >= 4.5:1) ─── */
+  --swal-accent: #38bdf8;
+  --swal-accent-hover: #7dd3fc;
+  --swal-accent-muted: rgba(56, 189, 248, 0.14);
+  --swal-accent-contrast: #001e2c;
+  --swal-on-accent: #001e2c;
+  --swal-accent-orange: #facc15;
+  --swal-accent-orange-muted: rgba(250, 204, 21, 0.14);
+
+  --swal-success: #2dd4bf;
+  --swal-success-soft: #005049;
+  --swal-warning: #facc15;
+  --swal-danger: #fb7185;
+  --swal-danger-soft: #67001f;
+  --swal-info: #38bdf8;
+
+  /* ─── Inputs y Tipografía ─── */
+  --swal-input: #0b1324;
+  --swal-ring: #38bdf8;
+  --swal-font: var(--veeduria-font-body);
+  --swal-font-headline: var(--veeduria-font-headline);
+  --swal-font-mono: var(--veeduria-font-mono);
+
+  /* ─── Sombras ─── */
+  --swal-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --swal-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+  --swal-shadow-lg: 0 24px 56px -16px rgba(0, 0, 0, 0.75);
+
+  /* ─── Paleta extendida Civic Telemetry (--veeduria-*) ─── */
+  --veeduria-surface: #070d19;
+  --veeduria-surface-lowest: #0f172a;
+  --veeduria-surface-container: #0f172a;
+  --veeduria-surface-high: #1e293b;
+  --veeduria-on-surface: #f1f5f9;
+  --veeduria-on-surface-variant: #bec6e0;
+  --veeduria-outline: #8990a8;
+  --veeduria-outline-variant: #283044;
+
+  --veeduria-primary: #38bdf8;
+  --veeduria-on-primary: #001e2c;
+  --veeduria-primary-container: #004c69;
+  --veeduria-on-primary-container: #e3f3ff;
+
+  --veeduria-secondary: #facc15;
+  --veeduria-gold: #facc15;
+  --veeduria-on-secondary: #231b00;
+  --veeduria-secondary-container: #574500;
+  --veeduria-on-secondary-container: #fff0ca;
+
+  --veeduria-tertiary: #2dd4bf;
+  --veeduria-verified-teal: #2dd4bf;
+  --veeduria-on-tertiary: #00201d;
+  --veeduria-tertiary-container: #005049;
+  --veeduria-on-tertiary-container: #b3fff3;
+
+  --veeduria-error: #fb7185;
+  --veeduria-on-error: #400010;
+  --veeduria-error-container: #67001f;
+  --veeduria-on-error-container: #ffdadc;
+
+  --veeduria-grid-line: rgba(148, 163, 184, 0.06);
+  --glass-bg: rgba(15, 23, 42, 0.78);
+}
+
+/* ─── Utilidades y Animaciones Cívicas propias de VeedurIA ─── */
+.veeduria-grid-bg {
+  background-color: var(--swal-bg);
+  background-image:
+    linear-gradient(to right, var(--veeduria-grid-line, rgba(148, 163, 184, 0.06)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--veeduria-grid-line, rgba(148, 163, 184, 0.06)) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@keyframes veeduriaCivicPulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--veeduria-verified-teal, #2dd4bf) 55%, transparent);
+    opacity: 1;
+  }
+  70% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--veeduria-verified-teal, #2dd4bf) 0%, transparent);
+    opacity: 0.9;
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--veeduria-verified-teal, #2dd4bf) 0%, transparent);
+    opacity: 1;
+  }
+}
+
+.veeduria-telemetry-pulse {
+  animation: veeduriaCivicPulse var(--veeduria-duration-pulse) var(--veeduria-ease) infinite;
+}
+
+@keyframes veeduriaBenfordDraw {
+  0% {
+    transform: scaleY(0);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.veeduria-benford-draw {
+  transform-origin: bottom center;
+  animation: veeduriaBenfordDraw var(--veeduria-duration-draw) var(--veeduria-ease-draw) both;
+}
+
+@keyframes veeduriaFeedHighlight {
+  0% {
+    background-color: var(--veeduria-primary-container, rgba(56, 189, 248, 0.14));
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.veeduria-feed-highlight {
+  animation: veeduriaFeedHighlight 1100ms var(--veeduria-ease) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veeduria-telemetry-pulse,
+  .veeduria-benford-draw,
+  .veeduria-feed-highlight {
+    animation: none !important;
+  }
+}
